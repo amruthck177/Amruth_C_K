@@ -55,9 +55,9 @@ Do not replace these with generic templates. Preserve the professional character
 | 0 | Repository audit & baseline setup | Completed (`feature/ack-professional-v1`, lockfile generated) |
 | 1 | Design foundation | Completed & committed (`058ad6a`) |
 | 2 | Branding and navigation | Completed & committed (`5e89e40`) |
-| 3 | Opening and hero | Completed & verified; ready for local commit |
-| 4 | About and skills | Approved after Stage 3 closure |
-| 5 | Projects and case studies | Pending |
+| 3 | Opening and hero | Completed & committed (`d95b82b`) |
+| 4 | About and skills | Completed & verified; ready for local commit |
+| 5 | Projects and case studies | Approved after Stage 4 closure |
 | 6 | Freelancing services | Pending |
 | 7 | Journey and credentials | Pending |
 | 8 | Resume, contact and footer | Pending |
@@ -84,6 +84,11 @@ Final light-theme tuning, exact font weights, serif wordmark font, additional se
 - **Authorization:** Owner approved Stage 3, final verification checks, registry/changelog updates, and local commit on `feature/ack-professional-v1` (excluding handoff docs).
 - **Implemented:** Signature Hybrid opening sequence (`src/sections/Opening/OpeningSequence.jsx`, ~2.2s F/H/G phases, once-per-session `sessionStorage`, `Skip intro` + `Escape`, `prefers-reduced-motion` immediate bypass), Split Cinematic Hero (`src/sections/Hero/HeroSection.jsx`, tagline *"Turning ideas into digital experiences."*), and React Bits WebGL2 `Orb` (`src/components/animations/Orb.jsx`, upstream commit `c11eb578ae1c50f0cc04116554a4f23d58ccb24f`, MIT + Commons Clause v1.0) with `HeroOrb` static fallback and `ErrorBoundary`.
 - **Verification:** `npm test` (25/25 pass), `npm run build` (exit 0, 52 modules), `npm audit` (0 vulnerabilities), Playwright verified offscreen rAF pausing, `WEBGL_lose_context` fallback recovery, `Skip intro` focus + `Escape`, blocked `sessionStorage`, and 8-width zero-overflow sweep.
+
+### [Unreleased] — 2026-12-22 — Stage 4: About and Skills
+- **Authorization:** Owner approved Stage 4, repository-verified skill classification review, registry/changelog updates, and local commit on `feature/ack-professional-v1` (excluding handoff docs).
+- **Implemented:** Text-first Cinematic Editorial About (`src/sections/About/AboutSection.jsx`, `src/data/profile.js`) with owner-approved Yenepoya Institute of Technology AI/ML biography; Hybrid Cinematic Skills Ecosystem (`src/sections/Skills/SkillsSection.jsx`, `src/data/skills.js`, `src/components/icons/TechIcons.jsx`) with orbiting icons around `ACK`, pause/resume control, `prefers-reduced-motion` and offscreen pause, `All`/`Used in projects`/`Currently learning` filter tabs, and verified classifications across 5 categories (`Frontend`, `Backend`, `Databases`, `AI / ML`, `Developer Tools`).
+- **Verification:** `npm test` (28/28 pass), `npm run build` (exit 0, 57 modules), Playwright verified dark/light themes, keyboard tooltip, filter tabs, pause control, reduced-motion static fallback, and 8-width zero-overflow sweep (`320–1920px`).
 
 ### Future entry template (not an actual change)
 ### [Unreleased or owner-approved release version] — YYYY-MM-DD

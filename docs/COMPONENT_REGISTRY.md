@@ -194,4 +194,7 @@ Respect prefers-reduced-motion and provide pause/stop controls for applicable pe
 - **Dependencies:** None (uses native WebGL2 directly; 0 external dependencies).
 - **Fallback & Verification:** Static midnight-navy/electric-blue radial gradient CSS orb (`.hero-orb__fallback`) on unsupported WebGL2, `OrbErrorBoundary` error, or `webglcontextlost`. Playwright verified offscreen rAF pause (`onScreenDelta: 37`, `offScreenDelta: 0`), `WEBGL_lose_context` recovery, `prefers-reduced-motion`, and `0` console errors.
 
-**End of COMPONENT_REGISTRY.md — v1.1**
+### C09 / C10 — AboutEditorial & SkillsOrbit (Stage 4)
+- **Origin:** Repository original (`src/sections/About/AboutSection.jsx`, `src/sections/Skills/SkillsSection.jsx`, `src/components/icons/TechIcons.jsx`, `src/data/profile.js`, `src/data/skills.js`, `src/styles/about-skills.css`).
+- **License / Dependencies:** Repository original; all 15 technology icons are original inline SVGs (0 external icon dependencies).
+- **Fallback & Verification:** Text-first editorial About (`portrait: null`); Skills Orbit pauses automatically on `prefers-reduced-motion: reduce` and offscreen (`IntersectionObserver`), includes a manual `Pause orbit / Resume orbit` control, and provides a full categorized list fallback on mobile (`< 640px`). Classifications verified against public repositories (`Agent_Gaurd`, `SlotSync`, `CampusRedressal`, `LinkGaurd`, `AI_resume_analzier`). `tests/about-skills.test.mjs` (3/3 pass).

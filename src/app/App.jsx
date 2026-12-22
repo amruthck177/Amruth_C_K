@@ -3,6 +3,8 @@ import { ThemeProvider } from '../components/theme/ThemeProvider.jsx';
 import { FloatingNavbar } from '../components/layout/FloatingNavbar.jsx';
 import { OpeningSequence } from '../sections/Opening/OpeningSequence.jsx';
 import { HeroSection } from '../sections/Hero/HeroSection.jsx';
+import { AboutSection } from '../sections/About/AboutSection.jsx';
+import { SkillsSection } from '../sections/Skills/SkillsSection.jsx';
 import { Badge, Button, Card, Container, Link, Section } from '../components/ui/index.js';
 
 const BASELINE_PROJECTS = [
@@ -27,18 +29,6 @@ const BASELINE_PROJECTS = [
   },
 ];
 
-const BASELINE_SKILLS = [
-  'HTML',
-  'CSS',
-  'JavaScript',
-  'React',
-  'Python',
-  'Flask',
-  'MySQL',
-  'Git',
-  'GitHub',
-];
-
 const BASELINE_SERVICES = [
   'Responsive web pages',
   'Frontend bug fixes',
@@ -58,26 +48,9 @@ export function App() {
       <main id="main-content">
         <HeroSection />
 
-        <Section id="about">
-          <p className="eyebrow">01 / ABOUT</p>
-          <h2 className="section-heading">Learning by building.</h2>
-          <p>
-            I am an engineering student developing my skills through independent and academic
-            software projects. I enjoy turning real problems into practical web applications.
-          </p>
-        </Section>
+        <AboutSection />
 
-        <Section id="skills">
-          <p className="eyebrow">02 / SKILLS</p>
-          <h2 className="section-heading">Tools I work with</h2>
-          <div className="tags-row">
-            {BASELINE_SKILLS.map((skill) => (
-              <span key={skill} className="skill-tag">
-                {skill}
-              </span>
-            ))}
-          </div>
-        </Section>
+        <SkillsSection />
 
         <Section id="projects">
           <p className="eyebrow">03 / PROJECTS</p>
