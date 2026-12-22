@@ -1,26 +1,14 @@
 # ACK — Testing and Quality Assurance
 
-**Version:** 1.0 | **Date:** 2026-12-05 | **Status:** Documentation baseline; implementation pending.  
+**Version:** 1.2 | **Date:** 2026-12-22 | **Status:** Stages 0–9 implemented & verified; Stage 10 release preparation complete; T23 live smoke, Lighthouse, axe, Safari/Firefox, and physical mobile devices NOT RUN.  
 **Authority:** ACK Master PRD v1.0, updated AGENTS.md, DESIGN_SYSTEM.md v1.0.  
 **Repository:** `amruthck177/Amruth_C_K` | Professional portfolio only.
 
-The documentation preparation exception authorizes this artifact only. No application changes, dependency installation, branch creation, commit, push, merge or deployment are authorized. Approved visual decisions are locked; proposed engineering choices require audit and approval. Resolve conflicts with the owner. Zero additional spending is the target. Never fabricate content or bypass licensing. Work one authorized stage at a time and stop at its gate.
-
 ## 1. Test policy and baseline
-All checks below are planned / NOT RUN. No application workspace was audited. Use actual existing package scripts first; Vitest, React Testing Library, Playwright, Lighthouse and axe are proposed only, subject to dependency review and stage approval. Do not install tools or invent command results. Record exact command, exit code, test counts, environment, commit, date and evidence. Tests may use clearly labeled isolated fixtures, never production dummy content.
+Use actual existing package scripts (`npm test` using `node --test tests/*.test.mjs`, `npm run build` using Vite). Record exact command, exit code, test counts, environment, commit, date and evidence. Checks that cannot run in this environment (Lighthouse CLI, axe CLI, Safari, Firefox, physical mobile devices, and post-deploy smoke T23) are explicitly marked **NOT RUN**.
 
-## 2. Baseline and stage checks
-Before implementation, inspect the actual workspace, repository remote, branch, HEAD, working tree, tracked files, package scripts, lockfile, dependencies and existing functionality. Report discrepancies. The earlier React/Vite baseline is not proof of current state.
-
-Stage 0 is read-only with respect to source and Git history. Do not create branches, install dependencies or modify tracked files without approval. Run baseline checks only where available and safe; disclose any blocked checks. Propose `feature/ack-professional-v1` for owner approval. Record baseline commit and build/test results. Never claim an unexecuted test passed.
-
-Use existing scripts first; proposed tools are Vitest, React Testing Library, Playwright, Lighthouse and axe, subject to dependency review.
-- Unit: theme preference, filtering, project selection, data validation and utilities.
-- Component: navbar, theme switcher, intro skip, project gallery, services, credential dialogs, resume controls.
-- End-to-end: homepage, mobile navigation, theme persistence, case study navigation, credential filtering, resume download, external links, direct route refresh, 404.
-- Browser: Chrome, Edge, Firefox, Safari where available, Android Chrome and iOS Safari where available.
-- Test keyboard-only, reduced motion, light/dark/system, empty content, unsupported graphics and responsive layouts. Verify no console errors or broken assets on critical flows.
-- Run applicable build/lint/test commands as defined by the actual package scripts. Record exact commands, exit status and results. If tools/devices are unavailable, mark checks not run and explain; do not assert compliance without evidence.
+## 2. Stage checks summary
+See **Section 9 (Actual Execution Log)** below for the completed `T01–T22` verification results, `T23` pending deployment status, and tooling limitations.
 
 ## 3. Executable acceptance matrix
 For every row, perform the described action and compare expected behavior. Record Pass / Fail / Blocked / Not run, evidence and defect ID. All rows currently Not run.
@@ -117,7 +105,7 @@ Proposed severity convention: critical = blocked core flow, security/privacy exp
 |---|---|---|---|
 | T01 | 0 / audit | PASS | Clean local audit on `feature/ack-professional-v1`; `package-lock.json` created, `npm ci --ignore-scripts` + baseline `vite build` (exit 0) |
 | T02 | 1 / unit + E2E | PASS | `tests/theme.test.mjs` (8/8 pass); Playwright verified Dark/Light/System persistence, OS change tracking, blocked `localStorage` fallback, and pre-paint `data-theme` at `readyState: "loading"` |
-| T03 | 1 / component | PASS | `tests/contrast.test.mjs` (4/4 pass, WCAG 2.2 AA), `tests/url.test.mjs` (5/5 pass), Playwright verified `Button`, `Link`, `Tabs`, `Tooltip`, `Dialog` focus trap |
+| T03 | 1 / component | PASS | `tests/contrast.test.mjs` (4/4 pass, WCAG 2.2 AA), `tests/url.test.mjs` (6/6 pass including malformed percent-encoded `mailto:` and excess/backslash `https:` regression cases), Playwright verified `Button`, `Link`, `Tabs`, `Tooltip`, `Dialog` focus trap |
 | T04 | 2 / E2E | PASS | `tests/navigation.test.mjs` (5/5 pass); Playwright verified 7 live nav items (`Home`, `About`, `Skills`, `Projects`, `Services`, `Journey`, `Contact`), active pill, `1140px` breakpoint, mobile `Escape` + focus restoration |
 | T05 | 2 / visual | PASS | Metallic `AckLogo` (dark/light variants), `/favicon.svg` (HTTP 200), opaque fallback for glass navbar |
 | T06 | 3 / component + E2E | PASS | `tests/opening.test.mjs` (4/4 pass); Playwright verified ~2.2s F/H/G sequence, `Skip intro` focus + `Enter`/`Escape`, once-per-session `sessionStorage` |
@@ -134,8 +122,8 @@ Proposed severity convention: critical = blocked core flow, security/privacy exp
 | T17 | 8 / E2E | PASS | `tests/links-contact.test.mjs` (3/3 pass); Playwright verified `Email` (`mailto:amruthck123@gmail.com`), `LinkedIn`, `GitHub`, `/resume` PDF (`200`, `63092` bytes), `Download Resume`, `Open PDF ↗` (`noopener noreferrer`) |
 | T18 | 8 / visual | PASS | Playwright verified Horizon Footer dark/light/mobile, dynamic year `2026`, Back-to-top (`y: 0` in reduced motion) |
 | T19 | 1–9 / resilience | PASS | Blocked storage, WebGL failure, missing optional fields, and 404 verified with 0 console errors |
-| T20 | 9 / regression | PASS | `npm test` (**39/39 pass**), `npm run build` (**exit 0**, 152 modules, lazy route chunks), 8-width sweep (`320–1920px`, 0 overflow) |
-| T21 | 9 / SEO | PASS | Inspected `robots.txt` (`Allow: /`), `sitemap.xml` (9 path-only routes, no invented domain), `Person` JSON-LD, `og:*`, per-route `document.title` |
+| T20 | 9 / regression | PASS | `npm test` (including `tests/seo.test.mjs` and `tests/url.test.mjs` regressions), `npm run build` (exit 0, lazy route chunks), 8-width sweep (`320–1920px`, 0 overflow) |
+| T21 | 9 / SEO | PASS | Inspected `robots.txt` (`Allow: /`), build-time `sitemap.xml` omitted when `VITE_SITE_URL` unset (generated with validated `https://` origin when configured), `noindex, nofollow` on 404 and invalid project slugs, `Person` JSON-LD, `og:*`, per-route title/description/canonical |
 | T22 | 9 / security | PASS | `npm audit` (**0 vulnerabilities**), PDF verified phone-free, `dist/` verified free of test fixtures and duplicate resume files |
 | T23 | 10 / smoke | NOT RUN | Pending owner deployment approval (Stage 10 preparation only) |
 
@@ -150,6 +138,6 @@ Stage report: stage/name; completed requirements; files created/modified; depend
 - No critical accessibility or functional defects; performance and browser results documented; production build passes.
 - Deployment verified, rollback documented, owner approves final website.
 
-Current application test status: NOT RUN. Documentation verification is separate from application QA.
+Current application test status: Stages 0–9 automated unit tests and Playwright Chromium QA passed (`T01–T22`); `T23` (live deployment smoke), `lighthouse` CLI, `axe` CLI, Safari, Firefox, and real mobile devices remain **NOT RUN**.
 
-**End of TESTING.md — v1.0**
+**End of TESTING.md — v1.2**

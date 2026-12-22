@@ -46,12 +46,16 @@ export function isSafeUrl(href) {
   }
 
   if (parsed.protocol === 'mailto:') {
-    const address = decodeURIComponent(parsed.pathname).trim();
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address);
+    try {
+      const address = decodeURIComponent(parsed.pathname).trim();
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address);
+    } catch {
+      return false;
+    }
   }
 
-  // Require explicit scheme:// syntax and non-empty hostname without embedded userinfo
-  if (!/^https?:\/\//i.test(trimmed)) {
+  // Reject backslashes anywhere and require explicit scheme://authority without excess slashes
+  if (/\\/.test(trimmed) || !/^https?:\/\/[^/\\\s]+/i.test(trimmed)) {
     return false;
   }
   if (!parsed.hostname || parsed.username || parsed.password) {

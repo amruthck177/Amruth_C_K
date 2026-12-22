@@ -6,6 +6,7 @@ import { HorizonFooter } from '../components/layout/HorizonFooter.jsx';
 import { Container } from '../components/ui/index.js';
 import { HomePage } from '../pages/HomePage.jsx';
 import { getProjectBySlug } from '../data/projects.js';
+import { getRouteMeta } from '../utils/seo.js';
 
 const ProjectsPage = lazy(() =>
   import('../pages/ProjectsPage.jsx').then((m) => ({ default: m.ProjectsPage }))
@@ -20,23 +21,43 @@ const NotFoundPage = lazy(() =>
   import('../pages/NotFoundPage.jsx').then((m) => ({ default: m.NotFoundPage }))
 );
 
+function upsertMetaTag(name, content) {
+  let tag = document.head.querySelector(`meta[name="${name}"]`);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute('name', name);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+}
+
+function syncCanonicalTag(canonicalUrl) {
+  const existing = document.head.querySelector('link[rel="canonical"]');
+  if (!canonicalUrl) {
+    if (existing) {
+      existing.remove();
+    }
+    return;
+  }
+
+  const link = existing || document.createElement('link');
+  link.setAttribute('rel', 'canonical');
+  link.setAttribute('href', canonicalUrl);
+  if (!existing) {
+    document.head.appendChild(link);
+  }
+}
+
 function RouteMetadata() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    let title = 'ACK | Amruth C K — Portfolio';
-    if (pathname === '/projects') {
-      title = 'Projects | ACK — Amruth C K';
-    } else if (pathname.startsWith('/projects/')) {
-      const slug = pathname.replace('/projects/', '');
-      const project = getProjectBySlug(slug);
-      title = project ? `${project.title} | Case Study — ACK` : 'Case Study Not Found | ACK';
-    } else if (pathname === '/resume') {
-      title = 'Resume | ACK — Amruth C K';
-    } else if (pathname !== '/') {
-      title = 'Page Not Found | ACK';
-    }
-    document.title = title;
+    const siteUrl = import.meta.env.VITE_SITE_URL || '';
+    const meta = getRouteMeta(pathname, getProjectBySlug, siteUrl);
+    document.title = meta.title;
+    upsertMetaTag('description', meta.description);
+    upsertMetaTag('robots', meta.robots);
+    syncCanonicalTag(meta.canonical);
   }, [pathname]);
 
   return null;

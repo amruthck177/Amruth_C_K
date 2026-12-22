@@ -1,13 +1,11 @@
 # ACK — Component Registry
 
-**Version:** 1.1 | **Date:** 2026-12-22 | **Status:** Stages 1–2 implemented and verified; Stage 3 Orb license audited.  
+**Version:** 1.2 | **Date:** 2026-12-22 | **Status:** Stages 1–9 implemented and verified; Stage 10 release preparation complete; third-party licenses preserved in `THIRD_PARTY_LICENSES.md` and `public/THIRD_PARTY_LICENSES.txt`.  
 **Authority:** ACK Master PRD v1.0, updated AGENTS.md, DESIGN_SYSTEM.md v1.0.  
 **Repository:** `amruthck177/Amruth_C_K` | Professional portfolio only.
 
-The documentation preparation exception authorizes this artifact only. No application changes, dependency installation, branch creation, commit, push, merge or deployment are authorized. Approved visual decisions are locked; proposed engineering choices require audit and approval. Resolve conflicts with the owner. Zero additional spending is the target. Never fabricate content or bypass licensing. Work one authorized stage at a time and stop at its gate.
-
 ## 1. Registry policy
-All entries are planned, not installed or license-cleared. Source names are approved for evaluation only; exact upstream paths, versions, licenses and transitive dependencies remain unverified. React Bits Orb is the locked hero choice; if lawful integration is blocked, report and obtain owner approval for a visually equivalent original fallback rather than silently substituting it.
+All active third-party components and dependencies have been license-reviewed and recorded in `THIRD_PARTY_LICENSES.md` and `public/THIRD_PARTY_LICENSES.txt`. React Bits `Orb` (`DavidHDev/react-bits` commit `c11eb578ae1c50f0cc04116554a4f23d58ccb24f`, MIT + Commons Clause v1.0) is integrated with WebGL context-loss recovery and `.hero-orb__fallback`.
 
 ## 2. Approved visual baseline
 | Area | Approved design |

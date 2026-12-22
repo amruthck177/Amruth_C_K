@@ -53,6 +53,15 @@ test('isSafeUrl blocks executable, malformed, credentialed, and protocol-relativ
   assert.equal(isSafeUrl(42), false);
 });
 
+test('isSafeUrl safely rejects malformed percent-encoded mailto and malformed https separators', () => {
+  assert.equal(isSafeUrl('mailto:%E0%A4%A@example.com'), false);
+  assert.equal(isSafeUrl('mailto:user%ZZ@example.com'), false);
+  assert.equal(isSafeUrl('https:///example.com'), false);
+  assert.equal(isSafeUrl('http:///example.com/path'), false);
+  assert.equal(isSafeUrl('https:\\\\example.com'), false);
+  assert.equal(isSafeUrl('https://example.com\\path'), false);
+});
+
 test('isExternalUrl identifies validated http(s) URLs only', () => {
   assert.equal(isExternalUrl('https://campusredressal.vercel.app/'), true);
   assert.equal(isExternalUrl('http://example.com'), true);

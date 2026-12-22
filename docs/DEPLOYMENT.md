@@ -26,8 +26,9 @@ Because the portfolio includes **Stage 6 — Freelancing Services**, the hosting
 - **Framework preset:** Vite
 - **Build command:** `npm ci --ignore-scripts && npm run build`
 - **Build output directory:** `dist`
-- **Node.js version:** `>=20` (tested on `v26.1.0`)
-- **Required secrets / env vars:** **None** (100% static frontend; zero API keys).
+- **Node.js version:** `24` LTS (`.nvmrc` pinned to `24`; `package.json` `engines.node` requires `>=22.22.0` per React Router 8.5.5; set `NODE_VERSION=24` in Cloudflare Pages environment variables)
+- **Optional environment variable:** `VITE_SITE_URL` — set to the exact production `https://` origin (for example `https://your-site.pages.dev`, without a trailing slash) to enable build-time `dist/sitemap.xml` generation and `<link rel="canonical">` tags. When unset, no placeholder hostname is invented and `sitemap.xml` is omitted.
+- **Required secrets / API keys:** **None** (100% static frontend; zero API keys).
 
 ### B. SPA Routing
 - **Cloudflare Pages:** Automatically serves `/index.html` with HTTP `200` for client-side routes (`/projects`, `/projects/:slug`, `/resume`) as long as no `dist/404.html` file is present.
@@ -47,9 +48,8 @@ Recommended headers for `/*`:
 
 ### D. SEO Post-Deploy Checklist
 Once a real production domain is assigned:
-1. Add `<link rel="canonical" href="https://<your-domain>/" />` in `index.html`.
-2. Update `public/sitemap.xml` `<loc>` entries to full `https://<your-domain>/...` URLs.
-3. Verify HTTPS certificate, `/robots.txt`, `/sitemap.xml`, `/assets/resume/amruth-ck-resume.pdf`, direct refresh on `/projects/agentguard-2-0` and `/resume`, and custom 404 UI on `/non-existent`.
+1. Configure `VITE_SITE_URL=https://<your-domain>` in Cloudflare Pages build environment variables and trigger a clean rebuild so `dist/sitemap.xml` and route `<link rel="canonical">` tags are generated for that exact origin.
+2. Verify HTTPS certificate, `/robots.txt`, `/sitemap.xml`, `/THIRD_PARTY_LICENSES.txt`, `/assets/resume/amruth-ck-resume.pdf`, direct refresh on `/projects/agentguard-2-0` and `/resume`, and `noindex, nofollow` + custom 404 UI on `/non-existent`.
 
 ---
 
