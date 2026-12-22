@@ -198,3 +198,10 @@ Respect prefers-reduced-motion and provide pause/stop controls for applicable pe
 - **Origin:** Repository original (`src/sections/About/AboutSection.jsx`, `src/sections/Skills/SkillsSection.jsx`, `src/components/icons/TechIcons.jsx`, `src/data/profile.js`, `src/data/skills.js`, `src/styles/about-skills.css`).
 - **License / Dependencies:** Repository original; all 15 technology icons are original inline SVGs (0 external icon dependencies).
 - **Fallback & Verification:** Text-first editorial About (`portrait: null`); Skills Orbit pauses automatically on `prefers-reduced-motion: reduce` and offscreen (`IntersectionObserver`), includes a manual `Pause orbit / Resume orbit` control, and provides a full categorized list fallback on mobile (`< 640px`). Classifications verified against public repositories (`Agent_Gaurd`, `SlotSync`, `CampusRedressal`, `LinkGaurd`, `AI_resume_analzier`). `tests/about-skills.test.mjs` (3/3 pass).
+
+### C11 / C12 / C19 — 3D Stacked Project Gallery, Index & Case Studies (Stage 5)
+- **Origin:** Repository original (`src/sections/Projects/ProjectsSection.jsx`, `src/pages/ProjectsPage.jsx`, `src/pages/ProjectDetailPage.jsx`, `src/pages/NotFoundPage.jsx`, `src/data/projects.js`, `src/styles/projects.css`).
+- **License / Dependencies:** `react-router@8.5.5` (`MIT` license; dependencies: `cookie-es`, `@remix-run/route-pattern`; 0 vulnerabilities). Gallery and case studies use native CSS 3D transforms and React state.
+- **Fallback & Verification:** `inert` + `aria-hidden` on non-active stacked cards, keyboard `ArrowLeft`/`ArrowRight`/`Home`/`End`, touch swipe, `prefers-reduced-motion` static transition, text-first previews without fake screenshots, private repository protection on Digital Attendance System, and custom 404 for unknown routes/slugs. `tests/projects.test.mjs` (3/3 pass).
+
+**End of COMPONENT_REGISTRY.md — v1.1**

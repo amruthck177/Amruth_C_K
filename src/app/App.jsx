@@ -1,106 +1,55 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router';
 import { ThemeProvider } from '../components/theme/ThemeProvider.jsx';
 import { FloatingNavbar } from '../components/layout/FloatingNavbar.jsx';
-import { OpeningSequence } from '../sections/Opening/OpeningSequence.jsx';
-import { HeroSection } from '../sections/Hero/HeroSection.jsx';
-import { AboutSection } from '../sections/About/AboutSection.jsx';
-import { SkillsSection } from '../sections/Skills/SkillsSection.jsx';
-import { Badge, Button, Card, Container, Link, Section } from '../components/ui/index.js';
+import { Container } from '../components/ui/index.js';
+import { HomePage } from '../pages/HomePage.jsx';
+import { ProjectsPage } from '../pages/ProjectsPage.jsx';
+import { ProjectDetailPage } from '../pages/ProjectDetailPage.jsx';
+import { NotFoundPage } from '../pages/NotFoundPage.jsx';
 
-const BASELINE_PROJECTS = [
-  {
-    name: 'CampusRedressal',
-    status: 'Deployed project',
-    badgeVariant: 'info',
-    desc: 'A student grievance web application with complaint submission and community engagement.',
-    url: 'https://campusredressal.vercel.app/',
-  },
-  {
-    name: 'Digital Attendance System',
-    status: 'In development',
-    badgeVariant: 'warning',
-    desc: 'An academic project exploring barcode scanning, face recognition and attendance records.',
-  },
-  {
-    name: 'Aha',
-    status: 'Hackathon project · in development',
-    badgeVariant: 'warning',
-    desc: 'An adaptive AI learning mentor concept focused on document-based learning and quizzes.',
-  },
-];
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
 
-const BASELINE_SERVICES = [
-  'Responsive web pages',
-  'Frontend bug fixes',
-  'Landing page development',
-];
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1);
+      const timer = window.setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView();
+      }, 0);
+      return () => window.clearTimeout(timer);
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    return undefined;
+  }, [pathname, hash]);
+
+  return null;
+}
 
 export function App() {
   return (
-    <ThemeProvider>
-      <a className="skip-link" href="#main-content">
-        Skip to main content
-      </a>
+    <BrowserRouter>
+      <ThemeProvider>
+        <ScrollManager />
+        <a className="skip-link" href="#main-content">
+          Skip to main content
+        </a>
 
-      <OpeningSequence />
-      <FloatingNavbar />
+        <FloatingNavbar />
 
-      <main id="main-content">
-        <HeroSection />
+        <main id="main-content">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
 
-        <AboutSection />
-
-        <SkillsSection />
-
-        <Section id="projects">
-          <p className="eyebrow">03 / PROJECTS</p>
-          <h2 className="section-heading">Selected work</h2>
-          <div className="card-grid">
-            {BASELINE_PROJECTS.map((project, index) => (
-              <Card key={project.name} interactive>
-                <div className="card-meta">
-                  <span className="card-number">0{index + 1}</span>
-                  <Badge variant={project.badgeVariant}>{project.status}</Badge>
-                </div>
-                <h3 className="card-title">{project.name}</h3>
-                <p>{project.desc}</p>
-                {project.url && (
-                  <Link href={project.url} className="card-footer-link">
-                    Visit project ↗
-                  </Link>
-                )}
-              </Card>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="services">
-          <p className="eyebrow">04 / SERVICES</p>
-          <h2 className="section-heading">How I can help</h2>
-          <div className="card-grid">
-            {BASELINE_SERVICES.map((service) => (
-              <Card key={service} interactive>
-                <h3 className="card-title">{service}</h3>
-                <p>Scope and delivery agreed before starting.</p>
-              </Card>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="contact" divided={false}>
-          <p className="eyebrow">05 / CONTACT</p>
-          <h2 className="section-heading">Explore my work on GitHub.</h2>
-          <div className="actions-row">
-            <Button variant="primary" href="https://github.com/amruthck177">
-              GitHub profile ↗
-            </Button>
-          </div>
-        </Section>
-      </main>
-
-      <footer className="site-footer">
-        <Container>Amruth C K · Portfolio</Container>
-      </footer>
-    </ThemeProvider>
+        <footer className="site-footer">
+          <Container>Amruth C K · Portfolio</Container>
+        </footer>
+      </ThemeProvider>
+    </BrowserRouter>
   );
 }

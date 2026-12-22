@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import { AckLogo } from '../branding/AckLogo.jsx';
 import { ThemeSwitcher } from '../theme/ThemeSwitcher.jsx';
 import { NAV_ITEMS, resolveActiveSection } from '../../utils/navigation.js';
@@ -27,7 +28,13 @@ function MenuIcon({ open }) {
  * focus trap while open, and focus restoration to the toggle control.
  */
 export function FloatingNavbar() {
-  const [activeId, setActiveId] = useState(NAV_ITEMS[0].id);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const isHome = pathname === '/';
+
+  const [activeId, setActiveId] = useState(() =>
+    pathname.startsWith('/projects') ? 'projects' : NAV_ITEMS[0].id
+  );
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -41,6 +48,28 @@ export function FloatingNavbar() {
     setMenuOpen(false);
   }, []);
 
+  const handleNavClick = useCallback(
+    (event, itemId) => {
+      setActiveId(itemId);
+      if (menuOpen) closeMenu(false);
+
+      if (!isHome) {
+        event.preventDefault();
+        navigate(`/#${itemId}`);
+      }
+    },
+    [isHome, menuOpen, closeMenu, navigate]
+  );
+
+  // Sync active indicator when visiting /projects or /projects/:slug
+  useEffect(() => {
+    if (pathname.startsWith('/projects')) {
+      setActiveId('projects');
+    } else if (pathname === '/') {
+      setActiveId(NAV_ITEMS[0].id);
+    }
+  }, [pathname]);
+
   // Track scroll position for glass compaction and active section indicator
   useEffect(() => {
     let rafId = 0;
@@ -49,6 +78,8 @@ export function FloatingNavbar() {
       rafId = 0;
       const scrollY = window.scrollY || window.pageYOffset || 0;
       setScrolled(scrollY > 24);
+
+      if (!isHome) return;
 
       const rects = NAV_ITEMS.map((item) => {
         const el = document.getElementById(item.id);
@@ -85,7 +116,7 @@ export function FloatingNavbar() {
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', scheduleUpdate);
     };
-  }, []);
+  }, [isHome]);
 
   // Close mobile menu when crossing into desktop layout
   useEffect(() => {
@@ -167,13 +198,10 @@ export function FloatingNavbar() {
       >
         <div className="floating-nav">
           <a
-            href="#home"
+            href={isHome ? '#home' : '/#home'}
             className="floating-nav__brand"
             aria-label="ACK — Amruth C K, go to top"
-            onClick={() => {
-              setActiveId('home');
-              if (menuOpen) closeMenu(false);
-            }}
+            onClick={(event) => handleNavClick(event, 'home')}
           >
             <AckLogo size="md" decorative />
           </a>
@@ -184,10 +212,10 @@ export function FloatingNavbar() {
               return (
                 <a
                   key={item.id}
-                  href={item.href}
+                  href={isHome ? item.href : `/${item.href}`}
                   className="floating-nav__link"
                   aria-current={isActive ? 'location' : undefined}
-                  onClick={() => setActiveId(item.id)}
+                  onClick={(event) => handleNavClick(event, item.id)}
                 >
                   <span className="floating-nav__link-text">{item.label}</span>
                   {isActive && (
@@ -243,13 +271,10 @@ export function FloatingNavbar() {
                   <a
                     key={item.id}
                     ref={index === 0 ? firstMobileLinkRef : undefined}
-                    href={item.href}
+                    href={isHome ? item.href : `/${item.href}`}
                     className="mobile-nav-panel__link"
                     aria-current={isActive ? 'location' : undefined}
-                    onClick={() => {
-                      setActiveId(item.id);
-                      closeMenu(false);
-                    }}
+                    onClick={(event) => handleNavClick(event, item.id)}
                   >
                     <span>{item.label}</span>
                     {isActive && (
