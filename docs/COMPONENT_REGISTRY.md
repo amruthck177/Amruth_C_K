@@ -1,6 +1,6 @@
 # ACK — Component Registry
 
-**Version:** 1.0 | **Date:** 2026-12-05 | **Status:** Documentation baseline; implementation pending.  
+**Version:** 1.1 | **Date:** 2026-12-22 | **Status:** Stages 1–2 implemented and verified; Stage 3 Orb license audited.  
 **Authority:** ACK Master PRD v1.0, updated AGENTS.md, DESIGN_SYSTEM.md v1.0.  
 **Repository:** `amruthck177/Amruth_C_K` | Professional portfolio only.
 
@@ -153,7 +153,40 @@ The opening timing is defined above. Other timings below are proposed tuning def
 
 Respect prefers-reduced-motion and provide pause/stop controls for applicable persistent motion. No scroll hijacking, rapid flashing, excessive parallax or blocked content. Stop offscreen render loops, pause when appropriate on hidden tabs, and clean up timers/listeners/graphics resources. No mandatory hover or motion to reveal essential information.
 
-## 8. Registry gate
-No external component is cleared for integration by this document. Stage 0 audits the environment; each later stage reviews its own dependencies and records actual evidence before use. Update this registry and CHANGELOG only when authorized. See TESTING.md for acceptance checks.
+## 8. Registry gate — Adopted & Verified Records
 
-**End of COMPONENT_REGISTRY.md — v1.0**
+### Adopted Fonts (Stage 1)
+| Package | Version | License | Transitive deps | Evidence |
+|---|---|---|---|---|
+| `@fontsource-variable/space-grotesk` | `5.3.1` | `OFL-1.1` | 0 | Self-hosted WOFF2 loaded in Chromium (`document.fonts`) |
+| `@fontsource-variable/inter` | `5.3.2` | `OFL-1.1` | 0 | Self-hosted WOFF2 loaded in Chromium (`document.fonts`) |
+| `@fontsource-variable/jetbrains-mono` | `5.3.1` | `OFL-1.1` | 0 | Self-hosted WOFF2 loaded in Chromium (`document.fonts`) |
+| `@fontsource-variable/cormorant-garamond` | `5.3.1` | `OFL-1.1` | 0 | Self-hosted WOFF2 loaded in Chromium (`document.fonts`) |
+
+### C01 — ThemeProvider & ThemeSwitcher (Stage 1)
+- **Origin:** Original implementation (`src/components/theme/ThemeProvider.jsx`, `src/components/theme/ThemeSwitcher.jsx`, `src/utils/theme.js`, pre-paint script in `index.html`).
+- **License / Dependencies:** Repository original; React `^19.0.0` (`19.3.1` locked). Zero external UI/icon packages.
+- **Fallback & Verification:** System preference fallback when `localStorage` throws `SecurityError` or `matchMedia` is absent; pre-paint script prevents initial theme flash; `tests/theme.test.mjs` (8/8 pass), `tests/contrast.test.mjs` (4/4 pass), Playwright verified.
+
+### C02 / C03 — UI Primitives (Stage 1)
+- **Origin:** Original accessible primitives (`src/components/ui/`, `src/styles/tokens.css`, `src/styles/base.css`, `src/styles/primitives.css`, `src/utils/url.js`).
+- **License / Dependencies:** Repository original; zero external dependencies.
+- **Fallback & Verification:** Native `<dialog>` and semantic HTML controls; URL allow-list rejects `javascript:`, `data:`, `vbscript:`, protocol-relative `//`, `/\`, `\\`, malformed schemes, and embedded userinfo (`tests/url.test.mjs` 4/4 pass).
+
+### C04 — AckLogo & Favicon (Stage 2)
+- **Origin:** Original scalable SVG (`src/components/branding/AckLogo.jsx`, `public/favicon.svg`).
+- **License / Dependencies:** Repository original using self-hosted `Cormorant Garamond Variable` (`OFL-1.1`) with `Georgia, serif` fallback.
+- **Fallback & Verification:** Theme-aware dark (brushed silver) and light (platinum-slate) variants; hover sheen disabled under `prefers-reduced-motion: reduce`; `/favicon.svg` HTTP 200 in preview.
+
+### C05 — FloatingNavbar & Mobile Menu (Stage 2)
+- **Origin:** Original implementation inspired by Aceternity UI Resizable Navbar (`src/components/layout/FloatingNavbar.jsx`, `src/styles/branding-nav.css`, `src/utils/navigation.js`).
+- **License / Dependencies:** Repository original; zero external animation/UI dependencies.
+- **Fallback & Verification:** Opaque fallback when `backdrop-filter` is unsupported; live section destinations only (`home`, `about`, `skills`, `projects`, `services`, `contact`); `tests/navigation.test.mjs` (5/5 pass); Playwright verified 979/980/982px breakpoint, 8-width zero-overflow sweep (`320–1920px`), `Escape`-to-close, focus trap, and focus restoration.
+
+### C07 — React Bits Orb (Audited for Stage 3)
+- **Upstream Source:** `https://github.com/DavidHDev/react-bits/blob/main/src/content/Backgrounds/Orb/Orb.jsx` (`https://reactbits.dev/backgrounds/orb`).
+- **License & Permitted Use:** `MIT + Commons Clause License Condition v1.0` (Copyright © 2026 David Haz) — permits commercial & portfolio website use as part of an application/website; prohibits reselling/redistributing the component standalone.
+- **Dependencies:** `ogl@1.0.11` (`Unlicense` license, 0 transitive dependencies).
+- **Fallback:** Static midnight-navy/electric-blue radial gradient CSS orb when WebGL is unavailable, context creation fails, or `prefers-reduced-motion: reduce` is active.
+
+**End of COMPONENT_REGISTRY.md — v1.1**

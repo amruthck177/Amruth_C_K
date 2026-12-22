@@ -1,6 +1,6 @@
 import React from 'react';
 import { ThemeProvider } from '../components/theme/ThemeProvider.jsx';
-import { ThemeSwitcher } from '../components/theme/ThemeSwitcher.jsx';
+import { FloatingNavbar } from '../components/layout/FloatingNavbar.jsx';
 import { Badge, Button, Card, Container, Link, Section } from '../components/ui/index.js';
 
 const BASELINE_PROJECTS = [
@@ -43,8 +43,6 @@ const BASELINE_SERVICES = [
   'Landing page development',
 ];
 
-const NAV_ITEMS = ['About', 'Skills', 'Projects', 'Services', 'Contact'];
-
 export function App() {
   return (
     <ThemeProvider>
@@ -52,24 +50,7 @@ export function App() {
         Skip to main content
       </a>
 
-      <header className="site-header">
-        <Container className="site-header__inner">
-          <a className="site-brand" href="#home">
-            AC<span className="site-brand__dot">.</span>
-          </a>
-
-          <div className="site-header__controls">
-            <nav className="site-nav" aria-label="Main navigation">
-              {NAV_ITEMS.map((item) => (
-                <a key={item} href={`#${item.toLowerCase()}`}>
-                  {item}
-                </a>
-              ))}
-            </nav>
-            <ThemeSwitcher />
-          </div>
-        </Container>
-      </header>
+      <FloatingNavbar />
 
       <main id="main-content">
         <Section id="home" className="hero-section">

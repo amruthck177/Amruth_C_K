@@ -48,7 +48,7 @@
   /* Layout */
   --container-max: 1280px;
   --gutter: clamp(16px, 4vw, 48px);
-  --header-offset: 96px;
+  --header-offset: 104px;
   --touch-target: 44px;
 
   /* Motion */

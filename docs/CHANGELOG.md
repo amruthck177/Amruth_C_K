@@ -52,10 +52,10 @@ Do not replace these with generic templates. Preserve the professional character
 ## 4. Stage status ledger
 | Stage | Name | Status |
 |---|---|---|
-| 0 | Repository audit | Pending explicit approval |
-| 1 | Design foundation | Pending |
-| 2 | Branding and navigation | Pending |
-| 3 | Opening and hero | Pending |
+| 0 | Repository audit & baseline setup | Completed (`feature/ack-professional-v1`, lockfile generated) |
+| 1 | Design foundation | Completed & committed (`058ad6a`) |
+| 2 | Branding and navigation | Completed & verified; ready for local commit |
+| 3 | Opening and hero | Approved after Stage 2 closure |
 | 4 | About and skills | Pending |
 | 5 | Projects and case studies | Pending |
 | 6 | Freelancing services | Pending |
@@ -67,7 +67,20 @@ Do not replace these with generic templates. Preserve the professional character
 ## 5. Pending decisions and blockers
 Final light-theme tuning, exact font weights, serif wordmark font, additional semantic colors, breakpoint implementation, motion tuning, component licenses, dependency versions, routes and graphics technology remain subject to audit and approval. Actual biography, portrait, skills, screenshots, academic records, credentials, resume and contact links require owner verification. No visual contrast audit, browser test, dependency audit or performance measurement has been performed by creating this document. No repository changes are authorized or implied.
 
-## 6. Future entry template (not an actual change)
+## 6. Stage 1 & Stage 2 Actual Entries
+
+### [Unreleased] — 2026-12-22 — Stage 1: Design Foundation
+- **Authorization:** Owner approved Stage 1, self-hosted OFL-1.1 fonts, `npm test`, and local commit on `feature/ack-professional-v1` (excluding handoff docs).
+- **Implemented:** 3-mode theme system (`dark`, `light`, `system`) with pre-paint flash prevention, `localStorage`/`matchMedia` fallbacks, WCAG 2.2 AA contrast tokens, self-hosted OFL-1.1 variable WOFF2 fonts (`Space Grotesk`, `Inter`, `JetBrains Mono`, `Cormorant Garamond`), hardened URL validator, and reusable UI primitives (`Container`, `Section`, `Button`, `Link`, `IconButton`, `Card`, `Badge`, `Tabs`, `Tooltip`, `Dialog`, `EmptyState`).
+- **Verification:** `npm test` (16/16 pass), `npm run build` (exit 0, 44 modules), Playwright verified pre-paint `data-theme` at `readyState: "loading"`, blocked `localStorage` fallback, and 8-width zero overflow.
+- **Commit:** `058ad6aaa4d0957cf59badd566a1b85988f71a66` on `feature/ack-professional-v1` (not pushed).
+
+### [Unreleased] — 2026-12-22 — Stage 2: Branding and Navigation
+- **Authorization:** Owner approved Stage 2, registry/changelog updates, and local commit on `feature/ack-professional-v1` (excluding handoff docs).
+- **Implemented:** Metallic `ACK` SVG wordmark (`src/components/branding/AckLogo.jsx`) with dark/light variants, custom `public/favicon.svg`, floating glass navbar (`src/components/layout/FloatingNavbar.jsx`) with active section indicator, integrated 3-mode `ThemeSwitcher`, accessible mobile menu (`role="dialog"`, `aria-modal="true"`, `Escape`-to-close, focus trap, focus restoration), and anchor offset tuning.
+- **Verification:** `npm test` (21/21 pass), `npm run build` (exit 0, 47 modules), Playwright verified `979/980/982px` breakpoint, 8-width sweep (`320–1920px`, 0 overflow), `Projects` anchor clearance (`headingTop 231px >= navBottom 75.2px`), `Escape`/backdrop focus restoration, and 0 console/network errors.
+
+### Future entry template (not an actual change)
 ### [Unreleased or owner-approved release version] — YYYY-MM-DD
 - Stage and explicit authorization:
 - Added / Changed / Fixed / Removed / Security:
