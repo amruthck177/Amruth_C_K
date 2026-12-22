@@ -1,0 +1,338 @@
+/*
+ * ACK Professional Portfolio — Opening Sequence & Split Cinematic Hero (Stage 3)
+ */
+
+/* ---------- Signature Hybrid Opening (FR-01 / C06) ---------- */
+.opening-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-opening);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 48%, #0b1426 0%, #030711 72%);
+  color: #f1f5f9;
+  overflow: hidden;
+  transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out);
+}
+
+.opening-overlay[data-phase='exiting'] {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.opening-stage {
+  position: relative;
+  width: min(320px, 80vw);
+  height: min(320px, 80vw);
+  display: grid;
+  place-items: center;
+}
+
+.opening-brand {
+  position: relative;
+  z-index: 3;
+  opacity: 0;
+  transform: scale(0.92);
+  filter: blur(8px);
+  animation: ack-liquid-assemble 600ms var(--ease-out) forwards;
+}
+
+.opening-energy {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.42) 0%,
+    rgba(37, 99, 235, 0.24) 45%,
+    transparent 74%
+  );
+  opacity: 0;
+  transform: scale(0.65);
+  z-index: 2;
+}
+
+.opening-overlay[data-phase='igniting'] .opening-energy,
+.opening-overlay[data-phase='emerging'] .opening-energy,
+.opening-overlay[data-phase='exiting'] .opening-energy {
+  animation: ack-energy-ignite 650ms var(--ease-out) forwards;
+}
+
+.opening-ring {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  z-index: 1;
+}
+
+.opening-ring--outer {
+  inset: 4%;
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 36px rgba(37, 99, 235, 0.35), inset 0 0 28px rgba(56, 189, 248, 0.16);
+}
+
+.opening-ring--inner {
+  inset: 13%;
+  border: 1px solid rgba(203, 213, 225, 0.38);
+}
+
+.opening-overlay[data-phase='emerging'] .opening-ring--outer,
+.opening-overlay[data-phase='exiting'] .opening-ring--outer {
+  animation: ack-ring-emerge 600ms var(--ease-out) forwards;
+}
+
+.opening-overlay[data-phase='emerging'] .opening-ring--inner,
+.opening-overlay[data-phase='exiting'] .opening-ring--inner {
+  animation: ack-ring-emerge 600ms 80ms var(--ease-out) forwards;
+}
+
+.opening-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.opening-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff, #94a3b8);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+  opacity: 0;
+}
+
+.opening-particle--1 { animation: ack-particle-in-1 600ms var(--ease-out) forwards; }
+.opening-particle--2 { animation: ack-particle-in-2 600ms var(--ease-out) forwards; }
+.opening-particle--3 { animation: ack-particle-in-3 600ms var(--ease-out) forwards; }
+.opening-particle--4 { animation: ack-particle-in-4 600ms var(--ease-out) forwards; }
+.opening-particle--5 { animation: ack-particle-in-5 600ms var(--ease-out) forwards; }
+.opening-particle--6 { animation: ack-particle-in-6 600ms var(--ease-out) forwards; }
+
+.opening-skip {
+  position: fixed;
+  right: max(var(--space-6), env(safe-area-inset-right));
+  bottom: max(var(--space-6), env(safe-area-inset-bottom));
+  z-index: calc(var(--z-opening) + 1);
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background-color: rgba(11, 20, 38, 0.86);
+  color: #f1f5f9;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--duration-micro) var(--ease-in-out), background-color var(--duration-micro) var(--ease-in-out);
+}
+
+.opening-skip:hover {
+  border-color: #38bdf8;
+  background-color: rgba(37, 99, 235, 0.28);
+}
+
+@keyframes ack-liquid-assemble {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes ack-energy-ignite {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+@keyframes ack-ring-emerge {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) rotate(-18deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes ack-particle-in-1 {
+  0% { opacity: 0.9; transform: translate(-120px, -70px) scale(1.2); }
+  100% { opacity: 0; transform: translate(-12px, -4px) scale(0.3); }
+}
+@keyframes ack-particle-in-2 {
+  0% { opacity: 0.9; transform: translate(115px, -65px) scale(1.2); }
+  100% { opacity: 0; transform: translate(12px, -4px) scale(0.3); }
+}
+@keyframes ack-particle-in-3 {
+  0% { opacity: 0.9; transform: translate(-105px, 75px) scale(1.2); }
+  100% { opacity: 0; transform: translate(-10px, 4px) scale(0.3); }
+}
+@keyframes ack-particle-in-4 {
+  0% { opacity: 0.9; transform: translate(110px, 70px) scale(1.2); }
+  100% { opacity: 0; transform: translate(10px, 4px) scale(0.3); }
+}
+@keyframes ack-particle-in-5 {
+  0% { opacity: 0.9; transform: translate(0, -125px) scale(1.2); }
+  100% { opacity: 0; transform: translate(0, -6px) scale(0.3); }
+}
+@keyframes ack-particle-in-6 {
+  0% { opacity: 0.9; transform: translate(0, 125px) scale(1.2); }
+  100% { opacity: 0; transform: translate(0, 6px) scale(0.3); }
+}
+
+/* ---------- Split Cinematic Hero (FR-03 / C07 / C08) ---------- */
+.hero-section {
+  min-height: calc(100svh - 84px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--space-8) var(--space-12);
+}
+
+.hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.hero-content {
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-orb {
+  position: relative;
+  width: min(320px, 82vw);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+.orb-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(circle, #000 54%, transparent 74%);
+  mask-image: radial-gradient(circle, #000 54%, transparent 74%);
+}
+
+.orb-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Static fallback for unsupported WebGL2 / context loss */
+.hero-orb__fallback {
+  position: relative;
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.hero-orb__halo {
+  position: absolute;
+  inset: -10%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.32) 0%,
+    rgba(56, 189, 248, 0.14) 48%,
+    transparent 72%
+  );
+}
+
+.hero-orb__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(56, 189, 248, 0.72);
+  box-shadow:
+    0 0 42px rgba(37, 99, 235, 0.45),
+    inset 0 0 32px rgba(56, 189, 248, 0.25);
+  background: conic-gradient(
+    from 140deg,
+    rgba(37, 99, 235, 0.25),
+    rgba(56, 189, 248, 0.55),
+    rgba(11, 20, 38, 0.45),
+    rgba(37, 99, 235, 0.25)
+  );
+}
+
+.hero-orb__core {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #111e36 0%, #030711 76%);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.hero-orb__fallback[data-theme-variant='light'] .hero-orb__halo {
+  background: radial-gradient(
+    circle,
+    rgba(29, 78, 216, 0.22) 0%,
+    rgba(56, 189, 248, 0.18) 50%,
+    transparent 74%
+  );
+}
+
+.hero-orb__fallback[data-theme-variant='light'] .hero-orb__ring {
+  border-color: rgba(29, 78, 216, 0.65);
+  box-shadow:
+    0 0 34px rgba(29, 78, 216, 0.25),
+    inset 0 0 26px rgba(56, 189, 248, 0.25);
+}
+
+.hero-orb__fallback[data-theme-variant='light'] .hero-orb__core {
+  background: radial-gradient(circle at 38% 35%, #ffffff 0%, #e2e8f0 80%);
+  border-color: rgba(29, 78, 216, 0.25);
+}
+
+@media (min-width: 980px) {
+  .hero-split {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--space-12);
+  }
+
+  .hero-orb {
+    width: min(460px, 38vw);
+  }
+}

@@ -1,0 +1,344 @@
+/*
+ * ACK Professional Portfolio — About (Editorial) & Skills Ecosystem (Stage 4)
+ */
+
+/* ---------- About: Cinematic Editorial (FR-04 / C09) ---------- */
+.about-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.about-editorial__headline {
+  font-size: clamp(1.875rem, 4.2vw, 3.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-6);
+  max-width: 18ch;
+}
+
+.about-editorial__bio {
+  font-size: var(--text-lead);
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.about-editorial__details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.about-highlight {
+  padding: var(--space-6);
+  gap: var(--space-2);
+}
+
+.about-highlight__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--link);
+}
+
+.about-highlight__value {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.about-highlight__detail {
+  font-size: var(--text-supporting);
+  color: var(--muted);
+}
+
+@media (min-width: 980px) {
+  .about-editorial {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--space-12);
+  }
+}
+
+/* ---------- Skills: Hybrid Cinematic Ecosystem (FR-05 / C10) ---------- */
+.skills-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.skills-header .section-heading {
+  margin-bottom: 0;
+}
+
+.skills-motion-toggle {
+  appearance: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-micro) var(--ease-in-out),
+    border-color var(--duration-micro) var(--ease-in-out);
+}
+
+.skills-motion-toggle:hover {
+  background-color: var(--surface-elevated);
+  border-color: var(--focus);
+}
+
+.skills-ecosystem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* Orbit stage (hidden on narrow mobile where categorized list serves as clean fallback) */
+.skills-orbit {
+  display: none;
+  position: relative;
+  width: min(420px, 100%);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  place-items: center;
+}
+
+@media (min-width: 640px) {
+  .skills-motion-toggle {
+    display: inline-flex;
+  }
+
+  .skills-orbit {
+    display: grid;
+  }
+}
+
+@media (min-width: 1024px) {
+  .skills-ecosystem {
+    grid-template-columns: minmax(360px, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .skills-orbit {
+    position: sticky;
+    top: 120px;
+  }
+}
+
+.skills-orbit__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed var(--border-strong);
+  pointer-events: none;
+}
+
+.skills-orbit__ring--outer {
+  inset: 7%;
+}
+
+.skills-orbit__ring--inner {
+  inset: 24%;
+}
+
+.skills-orbit__center {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.skills-orbit__track {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.skills-orbit__track--inner {
+  animation: ack-orbit-cw 34s linear infinite;
+}
+
+.skills-orbit__track--outer {
+  animation: ack-orbit-ccw 48s linear infinite;
+}
+
+.skills-orbit[data-animating='false'] .skills-orbit__track,
+.skills-orbit[data-animating='false'] .skills-orbit__node {
+  animation-play-state: paused;
+}
+
+.skills-orbit__slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(var(--orbit-angle)) translateY(calc(-1 * var(--orbit-radius))) rotate(calc(-1 * var(--orbit-angle)));
+}
+
+.skills-orbit__slot--inner {
+  --orbit-radius: 108px;
+}
+
+.skills-orbit__slot--outer {
+  --orbit-radius: 178px;
+}
+
+.skills-orbit__node {
+  appearance: none;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 40px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition:
+    opacity var(--duration-micro) var(--ease-in-out),
+    border-color var(--duration-micro) var(--ease-in-out),
+    background-color var(--duration-micro) var(--ease-in-out);
+}
+
+.skills-orbit__track--inner .skills-orbit__node {
+  animation: ack-orbit-ccw 34s linear infinite;
+}
+
+.skills-orbit__track--outer .skills-orbit__node {
+  animation: ack-orbit-cw 48s linear infinite;
+}
+
+.skills-orbit__node:hover,
+.skills-orbit__node:focus-visible {
+  border-color: var(--focus);
+  background-color: var(--surface-elevated);
+}
+
+.skills-orbit__node[data-highlighted='false'] {
+  opacity: 0.35;
+}
+
+@keyframes ack-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ack-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-motion-toggle {
+    display: none;
+  }
+
+  .skills-orbit__track,
+  .skills-orbit__node {
+    animation: none !important;
+  }
+}
+
+/* ---------- Skill Categories List ---------- */
+.skills-categories {
+  min-width: 0;
+}
+
+.skills-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.skills-group-card {
+  padding: var(--space-6);
+  gap: var(--space-4);
+}
+
+.skills-group-card__title {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--link);
+}
+
+.skills-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.skills-list__item {
+  display: grid;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.skills-list__item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.skills-list__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.skills-list__name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.skills-list__evidence {
+  font-size: var(--text-supporting);
+  color: var(--muted);
+}

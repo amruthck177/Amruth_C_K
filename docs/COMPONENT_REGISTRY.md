@@ -1,13 +1,11 @@
 # ACK — Component Registry
 
-**Version:** 1.0 | **Date:** 2026-12-05 | **Status:** Documentation baseline; implementation pending.  
+**Version:** 1.2 | **Date:** 2026-12-22 | **Status:** Stages 1–9 implemented and verified; Stage 10 release preparation complete; third-party licenses preserved in `THIRD_PARTY_LICENSES.md` and `public/THIRD_PARTY_LICENSES.txt`.  
 **Authority:** ACK Master PRD v1.0, updated AGENTS.md, DESIGN_SYSTEM.md v1.0.  
 **Repository:** `amruthck177/Amruth_C_K` | Professional portfolio only.
 
-The documentation preparation exception authorizes this artifact only. No application changes, dependency installation, branch creation, commit, push, merge or deployment are authorized. Approved visual decisions are locked; proposed engineering choices require audit and approval. Resolve conflicts with the owner. Zero additional spending is the target. Never fabricate content or bypass licensing. Work one authorized stage at a time and stop at its gate.
-
 ## 1. Registry policy
-All entries are planned, not installed or license-cleared. Source names are approved for evaluation only; exact upstream paths, versions, licenses and transitive dependencies remain unverified. React Bits Orb is the locked hero choice; if lawful integration is blocked, report and obtain owner approval for a visually equivalent original fallback rather than silently substituting it.
+All active third-party components and dependencies have been license-reviewed and recorded in `THIRD_PARTY_LICENSES.md` and `public/THIRD_PARTY_LICENSES.txt`. React Bits `Orb` (`DavidHDev/react-bits` commit `c11eb578ae1c50f0cc04116554a4f23d58ccb24f`, MIT + Commons Clause v1.0) is integrated with WebGL context-loss recovery and `.hero-orb__fallback`.
 
 ## 2. Approved visual baseline
 | Area | Approved design |
@@ -153,7 +151,70 @@ The opening timing is defined above. Other timings below are proposed tuning def
 
 Respect prefers-reduced-motion and provide pause/stop controls for applicable persistent motion. No scroll hijacking, rapid flashing, excessive parallax or blocked content. Stop offscreen render loops, pause when appropriate on hidden tabs, and clean up timers/listeners/graphics resources. No mandatory hover or motion to reveal essential information.
 
-## 8. Registry gate
-No external component is cleared for integration by this document. Stage 0 audits the environment; each later stage reviews its own dependencies and records actual evidence before use. Update this registry and CHANGELOG only when authorized. See TESTING.md for acceptance checks.
+## 8. Registry gate — Adopted & Verified Records
 
-**End of COMPONENT_REGISTRY.md — v1.0**
+### Adopted Fonts (Stage 1)
+| Package | Version | License | Transitive deps | Evidence |
+|---|---|---|---|---|
+| `@fontsource-variable/space-grotesk` | `5.3.1` | `OFL-1.1` | 0 | Self-hosted WOFF2 loaded in Chromium (`document.fonts`) |
+| `@fontsource-variable/inter` | `5.3.2` | `OFL-1.1` | 0 | Self-hosted WOFF2 loaded in Chromium (`document.fonts`) |
+| `@fontsource-variable/jetbrains-mono` | `5.3.1` | `OFL-1.1` | 0 | Self-hosted WOFF2 loaded in Chromium (`document.fonts`) |
+| `@fontsource-variable/cormorant-garamond` | `5.3.1` | `OFL-1.1` | 0 | Self-hosted WOFF2 loaded in Chromium (`document.fonts`) |
+
+### C01 — ThemeProvider & ThemeSwitcher (Stage 1)
+- **Origin:** Original implementation (`src/components/theme/ThemeProvider.jsx`, `src/components/theme/ThemeSwitcher.jsx`, `src/utils/theme.js`, pre-paint script in `index.html`).
+- **License / Dependencies:** Repository original; React `^19.0.0` (`19.3.1` locked). Zero external UI/icon packages.
+- **Fallback & Verification:** System preference fallback when `localStorage` throws `SecurityError` or `matchMedia` is absent; pre-paint script prevents initial theme flash; `tests/theme.test.mjs` (8/8 pass), `tests/contrast.test.mjs` (4/4 pass), Playwright verified.
+
+### C02 / C03 — UI Primitives (Stage 1)
+- **Origin:** Original accessible primitives (`src/components/ui/`, `src/styles/tokens.css`, `src/styles/base.css`, `src/styles/primitives.css`, `src/utils/url.js`).
+- **License / Dependencies:** Repository original; zero external dependencies.
+- **Fallback & Verification:** Native `<dialog>` and semantic HTML controls; URL allow-list rejects `javascript:`, `data:`, `vbscript:`, protocol-relative `//`, `/\`, `\\`, malformed schemes, and embedded userinfo (`tests/url.test.mjs` 4/4 pass).
+
+### C04 — AckLogo & Favicon (Stage 2)
+- **Origin:** Original scalable SVG (`src/components/branding/AckLogo.jsx`, `public/favicon.svg`).
+- **License / Dependencies:** Repository original using self-hosted `Cormorant Garamond Variable` (`OFL-1.1`) with `Georgia, serif` fallback.
+- **Fallback & Verification:** Theme-aware dark (brushed silver) and light (platinum-slate) variants; hover sheen disabled under `prefers-reduced-motion: reduce`; `/favicon.svg` HTTP 200 in preview.
+
+### C05 — FloatingNavbar & Mobile Menu (Stage 2)
+- **Origin:** Original implementation inspired by Aceternity UI Resizable Navbar (`src/components/layout/FloatingNavbar.jsx`, `src/styles/branding-nav.css`, `src/utils/navigation.js`).
+- **License / Dependencies:** Repository original; zero external animation/UI dependencies.
+- **Fallback & Verification:** Opaque fallback when `backdrop-filter` is unsupported; live section destinations only (`home`, `about`, `skills`, `projects`, `services`, `contact`); `tests/navigation.test.mjs` (5/5 pass); Playwright verified 979/980/982px breakpoint, 8-width zero-overflow sweep (`320–1920px`), `Escape`-to-close, focus trap, and focus restoration.
+
+### C06 — Signature Hybrid Opening Sequence (Stage 3)
+- **Origin:** Original implementation (`src/sections/Opening/OpeningSequence.jsx`, `src/utils/opening.js`, `src/styles/opening-hero.css`).
+- **License / Dependencies:** Repository original; zero external dependencies.
+- **Fallback & Verification:** Immediate bypass under `prefers-reduced-motion: reduce`, `sessionStorage` once-per-session flag with `SecurityError` fallback, visible keyboard-focused `Skip intro` + `Escape` dismissal, `tests/opening.test.mjs` (4/4 pass).
+
+### C07 — React Bits Orb (Stage 3)
+- **Upstream Source:** `https://github.com/DavidHDev/react-bits/blob/c11eb578ae1c50f0cc04116554a4f23d58ccb24f/src/content/Backgrounds/Orb/Orb.jsx` (`https://reactbits.dev/backgrounds/orb`, commit `c11eb578ae1c50f0cc04116554a4f23d58ccb24f`).
+- **License & Permitted Use:** `MIT + Commons Clause License Condition v1.0` (Copyright © 2026 David Haz) — permits commercial & portfolio website use as part of an application/website; prohibits reselling/redistributing the component standalone.
+- **Dependencies:** None (uses native WebGL2 directly; 0 external dependencies).
+- **Fallback & Verification:** Static midnight-navy/electric-blue radial gradient CSS orb (`.hero-orb__fallback`) on unsupported WebGL2, `OrbErrorBoundary` error, or `webglcontextlost`. Playwright verified offscreen rAF pause (`onScreenDelta: 37`, `offScreenDelta: 0`), `WEBGL_lose_context` recovery, `prefers-reduced-motion`, and `0` console errors.
+
+### C09 / C10 — AboutEditorial & SkillsOrbit (Stage 4)
+- **Origin:** Repository original (`src/sections/About/AboutSection.jsx`, `src/sections/Skills/SkillsSection.jsx`, `src/components/icons/TechIcons.jsx`, `src/data/profile.js`, `src/data/skills.js`, `src/styles/about-skills.css`).
+- **License / Dependencies:** Repository original; all 15 technology icons are original inline SVGs (0 external icon dependencies).
+- **Fallback & Verification:** Text-first editorial About (`portrait: null`); Skills Orbit pauses automatically on `prefers-reduced-motion: reduce` and offscreen (`IntersectionObserver`), includes a manual `Pause orbit / Resume orbit` control, and provides a full categorized list fallback on mobile (`< 640px`). Classifications verified against public repositories (`Agent_Gaurd`, `SlotSync`, `CampusRedressal`, `LinkGaurd`, `AI_resume_analzier`). `tests/about-skills.test.mjs` (3/3 pass).
+
+### C11 / C12 / C19 — 3D Stacked Project Gallery, Index & Case Studies (Stage 5)
+- **Origin:** Repository original (`src/sections/Projects/ProjectsSection.jsx`, `src/pages/ProjectsPage.jsx`, `src/pages/ProjectDetailPage.jsx`, `src/pages/NotFoundPage.jsx`, `src/data/projects.js`, `src/styles/projects.css`).
+- **License / Dependencies:** `react-router@8.5.5` (`MIT` license; dependencies: `cookie-es`, `@remix-run/route-pattern`; 0 vulnerabilities). Gallery and case studies use native CSS 3D transforms and React state.
+- **Fallback & Verification:** `inert` + `aria-hidden` on non-active stacked cards, keyboard `ArrowLeft`/`ArrowRight`/`Home`/`End`, touch swipe, `prefers-reduced-motion` static transition, text-first previews without fake screenshots, private repository protection on Digital Attendance System, and custom 404 for unknown routes/slugs. `tests/projects.test.mjs` (3/3 pass).
+
+### C13 — 3D Service Panels & Icons (Stage 6)
+- **Origin:** Repository original (`src/sections/Services/ServicesSection.jsx`, `src/components/icons/ServiceIcons.jsx`, `src/data/services.js`, `src/styles/services.css`).
+- **License / Dependencies:** Repository original; all 6 service icons are original inline SVGs (0 external dependencies).
+- **Fallback & Verification:** Restrained desktop pointer-tracked perspective tilt (`±4deg`) with automatic flat fallback on `(hover: none)` touch devices and `prefers-reduced-motion: reduce`. All deliverables, technical project examples, and `#contact` enquiry actions are readable without hovering; zero fabricated pricing, testimonials, or unverified Upwork/Fiverr links. `tests/services.test.mjs` (2/2 pass).
+
+### C14 / C15 / C16 — JourneyTimeline & CredentialGallery (Stage 7)
+- **Origin:** Repository original (`src/sections/Journey/JourneySection.jsx`, `src/sections/Credentials/CredentialsSection.jsx`, `src/data/journey.js`, `src/data/credentials.js`, `src/styles/journey-credentials.css`).
+- **License / Dependencies:** Repository original; zero external dependencies.
+- **Fallback & Verification:** Chronological `<ol>` timeline with `IntersectionObserver` reveal and immediate visibility under `prefers-reduced-motion: reduce`; neutral `Engineering — Artificial Intelligence and Machine Learning` designation pending official B.E./B.Tech title confirmation; `CREDENTIALS` kept empty (`[]`) with honest `EmptyState` until genuine redacted files are supplied; `Dialog` preview, zoom (`1×–2×`), keyboard navigation, focus trap, `Escape`-to-close, and focus restoration verified via isolated test-only fixture excluded from production. `tests/journey-credentials.test.mjs` (3/3 pass).
+
+### C17 / C18 — ContactSection, ResumePage & HorizonFooter (Stage 8)
+- **Origin:** Repository original (`src/sections/Contact/ContactSection.jsx`, `src/pages/ResumePage.jsx`, `src/components/layout/HorizonFooter.jsx`, `src/data/links.js`, `src/styles/contact-footer.css`).
+- **License / Dependencies:** Repository original; zero external dependencies.
+- **Fallback & Verification:** Approved resume PDF (`public/assets/resume/amruth-ck-resume.pdf`, verified phone-free) integrated with `/resume` inline `<object>` viewer, new-tab open, download attribute, and `<EmptyState>` fallback when inline PDF rendering is unsupported. Contact & Horizon Footer render verified `mailto:amruthck123@gmail.com`, LinkedIn (`linkedin.com/in/amruthck22`), GitHub (`github.com/amruthck177`), metallic `ACK`, dynamic copyright year, and reduced-motion-safe Back-to-top. Empty `CredentialsSection` is hidden from production (`return null` when `items.length === 0`) while preserving reusable components. `tests/links-contact.test.mjs` (3/3 pass).
+
+**End of COMPONENT_REGISTRY.md — v1.1**

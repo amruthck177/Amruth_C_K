@@ -1,0 +1,250 @@
+/*
+ * ACK Professional Portfolio — Resume, Contact CTA & Horizon Footer (Stage 8)
+ */
+
+/* ---------- Cinematic Contact CTA (FR-11 / C17) ---------- */
+.contact-cta {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.contact-cta__heading {
+  font-size: clamp(2.125rem, 5vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  max-width: 18ch;
+}
+
+.contact-cta__lead {
+  font-size: var(--text-lead);
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 820px) {
+  .contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.contact-card {
+  gap: var(--space-3);
+}
+
+.contact-card__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--link);
+}
+
+.contact-card__title {
+  font-size: var(--text-h3);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.contact-card__desc {
+  font-size: var(--text-supporting);
+  color: var(--muted);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
+}
+
+.contact-resume-empty {
+  padding: var(--space-6) var(--space-4);
+}
+
+/* ---------- Resume Viewer (/resume) ---------- */
+.resume-viewer__frame-wrap {
+  margin-top: var(--space-6);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  background-color: var(--surface);
+}
+
+.resume-viewer__frame {
+  width: 100%;
+  height: min(75dvh, 840px);
+  border: 0;
+  display: block;
+}
+
+/* ---------- Cinematic Horizon Footer (FR-12 / C18) ---------- */
+.horizon-footer {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  background-color: var(--bg-secondary);
+  padding-block: var(--space-12) var(--space-8);
+}
+
+.horizon-footer__glow {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1100px, 120vw);
+  height: 220px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(37, 99, 235, 0.28) 0%,
+    rgba(56, 189, 248, 0.14) 38%,
+    transparent 72%
+  );
+}
+
+[data-theme='light'] .horizon-footer__glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(29, 78, 216, 0.14) 0%,
+    rgba(56, 189, 248, 0.1) 40%,
+    transparent 72%
+  );
+}
+
+.horizon-footer__arc {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(960px, 92vw);
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.85) 50%,
+    transparent 100%
+  );
+}
+
+[data-theme='light'] .horizon-footer__arc {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(29, 78, 216, 0.65) 50%,
+    transparent 100%
+  );
+}
+
+.horizon-footer__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-8);
+}
+
+.horizon-footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.horizon-footer__brand {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.horizon-footer__identity {
+  font-size: var(--text-supporting);
+  color: var(--muted);
+}
+
+.horizon-footer__identity strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.horizon-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+
+.horizon-footer__nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font-size: var(--text-supporting);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.horizon-footer__nav-link:hover {
+  color: var(--text);
+}
+
+.horizon-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
+}
+
+.horizon-footer__copyright {
+  font-size: var(--text-supporting);
+  color: var(--muted);
+}
+
+.horizon-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.horizon-footer__social {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font-size: var(--text-supporting);
+}
+
+.horizon-footer__top-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-micro) var(--ease-in-out),
+    border-color var(--duration-micro) var(--ease-in-out);
+}
+
+.horizon-footer__top-btn:hover {
+  background-color: var(--surface-elevated);
+  border-color: var(--focus);
+}
