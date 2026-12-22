@@ -1,6 +1,8 @@
 import React from 'react';
 import { ThemeProvider } from '../components/theme/ThemeProvider.jsx';
 import { FloatingNavbar } from '../components/layout/FloatingNavbar.jsx';
+import { OpeningSequence } from '../sections/Opening/OpeningSequence.jsx';
+import { HeroSection } from '../sections/Hero/HeroSection.jsx';
 import { Badge, Button, Card, Container, Link, Section } from '../components/ui/index.js';
 
 const BASELINE_PROJECTS = [
@@ -50,28 +52,11 @@ export function App() {
         Skip to main content
       </a>
 
+      <OpeningSequence />
       <FloatingNavbar />
 
       <main id="main-content">
-        <Section id="home" className="hero-section">
-          <p className="eyebrow">ENGINEERING STUDENT / DEVELOPER</p>
-          <h1 className="hero-title">
-            Amruth C K<span className="hero-title__dot">.</span>
-            <em className="hero-title__sub">Building useful digital experiences.</em>
-          </h1>
-          <p className="hero-lead">
-            I explore web development and AI through practical projects, with a focus on clear
-            interfaces and reliable functionality.
-          </p>
-          <div className="actions-row">
-            <Button variant="primary" href="#projects">
-              Explore my work
-            </Button>
-            <Button variant="secondary" href="#contact">
-              Get in touch
-            </Button>
-          </div>
-        </Section>
+        <HeroSection />
 
         <Section id="about">
           <p className="eyebrow">01 / ABOUT</p>

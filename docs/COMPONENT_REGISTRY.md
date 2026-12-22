@@ -183,10 +183,15 @@ Respect prefers-reduced-motion and provide pause/stop controls for applicable pe
 - **License / Dependencies:** Repository original; zero external animation/UI dependencies.
 - **Fallback & Verification:** Opaque fallback when `backdrop-filter` is unsupported; live section destinations only (`home`, `about`, `skills`, `projects`, `services`, `contact`); `tests/navigation.test.mjs` (5/5 pass); Playwright verified 979/980/982px breakpoint, 8-width zero-overflow sweep (`320–1920px`), `Escape`-to-close, focus trap, and focus restoration.
 
-### C07 — React Bits Orb (Audited for Stage 3)
-- **Upstream Source:** `https://github.com/DavidHDev/react-bits/blob/main/src/content/Backgrounds/Orb/Orb.jsx` (`https://reactbits.dev/backgrounds/orb`).
+### C06 — Signature Hybrid Opening Sequence (Stage 3)
+- **Origin:** Original implementation (`src/sections/Opening/OpeningSequence.jsx`, `src/utils/opening.js`, `src/styles/opening-hero.css`).
+- **License / Dependencies:** Repository original; zero external dependencies.
+- **Fallback & Verification:** Immediate bypass under `prefers-reduced-motion: reduce`, `sessionStorage` once-per-session flag with `SecurityError` fallback, visible keyboard-focused `Skip intro` + `Escape` dismissal, `tests/opening.test.mjs` (4/4 pass).
+
+### C07 — React Bits Orb (Stage 3)
+- **Upstream Source:** `https://github.com/DavidHDev/react-bits/blob/c11eb578ae1c50f0cc04116554a4f23d58ccb24f/src/content/Backgrounds/Orb/Orb.jsx` (`https://reactbits.dev/backgrounds/orb`, commit `c11eb578ae1c50f0cc04116554a4f23d58ccb24f`).
 - **License & Permitted Use:** `MIT + Commons Clause License Condition v1.0` (Copyright © 2026 David Haz) — permits commercial & portfolio website use as part of an application/website; prohibits reselling/redistributing the component standalone.
-- **Dependencies:** `ogl@1.0.11` (`Unlicense` license, 0 transitive dependencies).
-- **Fallback:** Static midnight-navy/electric-blue radial gradient CSS orb when WebGL is unavailable, context creation fails, or `prefers-reduced-motion: reduce` is active.
+- **Dependencies:** None (uses native WebGL2 directly; 0 external dependencies).
+- **Fallback & Verification:** Static midnight-navy/electric-blue radial gradient CSS orb (`.hero-orb__fallback`) on unsupported WebGL2, `OrbErrorBoundary` error, or `webglcontextlost`. Playwright verified offscreen rAF pause (`onScreenDelta: 37`, `offScreenDelta: 0`), `WEBGL_lose_context` recovery, `prefers-reduced-motion`, and `0` console errors.
 
 **End of COMPONENT_REGISTRY.md — v1.1**

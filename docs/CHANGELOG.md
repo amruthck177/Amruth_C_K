@@ -54,9 +54,9 @@ Do not replace these with generic templates. Preserve the professional character
 |---|---|---|
 | 0 | Repository audit & baseline setup | Completed (`feature/ack-professional-v1`, lockfile generated) |
 | 1 | Design foundation | Completed & committed (`058ad6a`) |
-| 2 | Branding and navigation | Completed & verified; ready for local commit |
-| 3 | Opening and hero | Approved after Stage 2 closure |
-| 4 | About and skills | Pending |
+| 2 | Branding and navigation | Completed & committed (`5e89e40`) |
+| 3 | Opening and hero | Completed & verified; ready for local commit |
+| 4 | About and skills | Approved after Stage 3 closure |
 | 5 | Projects and case studies | Pending |
 | 6 | Freelancing services | Pending |
 | 7 | Journey and credentials | Pending |
@@ -79,6 +79,11 @@ Final light-theme tuning, exact font weights, serif wordmark font, additional se
 - **Authorization:** Owner approved Stage 2, registry/changelog updates, and local commit on `feature/ack-professional-v1` (excluding handoff docs).
 - **Implemented:** Metallic `ACK` SVG wordmark (`src/components/branding/AckLogo.jsx`) with dark/light variants, custom `public/favicon.svg`, floating glass navbar (`src/components/layout/FloatingNavbar.jsx`) with active section indicator, integrated 3-mode `ThemeSwitcher`, accessible mobile menu (`role="dialog"`, `aria-modal="true"`, `Escape`-to-close, focus trap, focus restoration), and anchor offset tuning.
 - **Verification:** `npm test` (21/21 pass), `npm run build` (exit 0, 47 modules), Playwright verified `979/980/982px` breakpoint, 8-width sweep (`320–1920px`, 0 overflow), `Projects` anchor clearance (`headingTop 231px >= navBottom 75.2px`), `Escape`/backdrop focus restoration, and 0 console/network errors.
+
+### [Unreleased] — 2026-12-22 — Stage 3: Opening and Cinematic Hero
+- **Authorization:** Owner approved Stage 3, final verification checks, registry/changelog updates, and local commit on `feature/ack-professional-v1` (excluding handoff docs).
+- **Implemented:** Signature Hybrid opening sequence (`src/sections/Opening/OpeningSequence.jsx`, ~2.2s F/H/G phases, once-per-session `sessionStorage`, `Skip intro` + `Escape`, `prefers-reduced-motion` immediate bypass), Split Cinematic Hero (`src/sections/Hero/HeroSection.jsx`, tagline *"Turning ideas into digital experiences."*), and React Bits WebGL2 `Orb` (`src/components/animations/Orb.jsx`, upstream commit `c11eb578ae1c50f0cc04116554a4f23d58ccb24f`, MIT + Commons Clause v1.0) with `HeroOrb` static fallback and `ErrorBoundary`.
+- **Verification:** `npm test` (25/25 pass), `npm run build` (exit 0, 52 modules), `npm audit` (0 vulnerabilities), Playwright verified offscreen rAF pausing, `WEBGL_lose_context` fallback recovery, `Skip intro` focus + `Escape`, blocked `sessionStorage`, and 8-width zero-overflow sweep.
 
 ### Future entry template (not an actual change)
 ### [Unreleased or owner-approved release version] — YYYY-MM-DD
