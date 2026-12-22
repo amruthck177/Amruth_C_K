@@ -35,7 +35,7 @@ export const JOURNEY_MILESTONES = Object.freeze([
     order: 3,
     stage: 'Engineering',
     institution: 'Yenepoya Institute of Technology',
-    qualification: 'Engineering — Artificial Intelligence and Machine Learning',
+    qualification: 'B.Tech, Artificial Intelligence and Machine Learning',
     period: '2024 – Expected 2028',
     status: 'In progress',
     badgeVariant: 'info',

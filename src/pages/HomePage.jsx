@@ -7,7 +7,7 @@ import { ProjectsSection } from '../sections/Projects/ProjectsSection.jsx';
 import { ServicesSection } from '../sections/Services/ServicesSection.jsx';
 import { JourneySection } from '../sections/Journey/JourneySection.jsx';
 import { CredentialsSection } from '../sections/Credentials/CredentialsSection.jsx';
-import { Button, Section } from '../components/ui/index.js';
+import { ContactSection } from '../sections/Contact/ContactSection.jsx';
 
 export function HomePage() {
   return (
@@ -20,16 +20,7 @@ export function HomePage() {
       <ServicesSection />
       <JourneySection />
       <CredentialsSection />
-
-      <Section id="contact" divided={false}>
-        <p className="eyebrow">07 / CONTACT</p>
-        <h2 className="section-heading">Explore my work on GitHub.</h2>
-        <div className="actions-row">
-          <Button variant="primary" href="https://github.com/amruthck177">
-            GitHub profile ↗
-          </Button>
-        </div>
-      </Section>
+      <ContactSection />
     </>
   );
 }

@@ -71,6 +71,11 @@ test('getSafeLinkProps applies safe new-tab attributes for external URLs only', 
   assert.deepEqual(getSafeLinkProps('https://github.com/amruthck177', { openInNewTab: false }), {
     href: 'https://github.com/amruthck177',
   });
+  assert.deepEqual(getSafeLinkProps('/assets/resume/amruth-ck-resume.pdf', { openInNewTab: true }), {
+    href: '/assets/resume/amruth-ck-resume.pdf',
+    target: '_blank',
+    rel: 'noopener noreferrer',
+  });
   assert.deepEqual(getSafeLinkProps('mailto:owner@example.com'), {
     href: 'mailto:owner@example.com',
   });

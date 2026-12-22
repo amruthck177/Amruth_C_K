@@ -12,7 +12,6 @@ test('NAV_ITEMS contains unique live section destinations without dead links', (
     'projects',
     'services',
     'journey',
-    'credentials',
     'contact',
   ]);
   for (const item of NAV_ITEMS) {

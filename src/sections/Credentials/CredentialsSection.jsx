@@ -27,6 +27,10 @@ export function CredentialsSection({ items = CREDENTIALS }) {
   const [selected, setSelected] = useState(null);
   const [zoom, setZoom] = useState(1);
 
+  if (!Array.isArray(items) || items.length === 0) {
+    return null;
+  }
+
   const visibleItems = filterCredentials(items, category);
   const activeCategoryLabel =
     CREDENTIAL_CATEGORIES.find((c) => c.id === category)?.label ?? 'All';

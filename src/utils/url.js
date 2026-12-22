@@ -86,7 +86,7 @@ export function getSafeLinkProps(href, options = {}) {
   const external = isExternalUrl(trimmed);
   const shouldOpenNewTab = options.openInNewTab ?? external;
 
-  if (external && shouldOpenNewTab) {
+  if (shouldOpenNewTab) {
     return {
       href: trimmed,
       target: '_blank',
