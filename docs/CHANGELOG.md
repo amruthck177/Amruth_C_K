@@ -59,10 +59,10 @@ Do not replace these with generic templates. Preserve the professional character
 | 4 | About and skills | Completed & committed (`e5df9f7`) |
 | 5 | Projects and case studies | Completed & committed (`ce455df`) |
 | 6 | Freelancing services | Completed & committed (`96d7a31`) |
-| 7 | Journey and credentials | Completed & verified; ready for local commit |
-| 8 | Resume, contact and footer | Approved after Stage 7 closure |
-| 9 | Testing and optimization | Pending |
-| 10 | Deployment | Pending |
+| 7 | Journey and credentials | Completed & committed (`d903592`) |
+| 8 | Resume, contact and footer | Completed & verified with approved email, LinkedIn, GitHub & resume PDF |
+| 9 | Testing and optimization | Completed & verified (T01–T22 PASS; T23 pending release) |
+| 10 | Deployment | Release preparation complete; awaiting owner deployment approval |
 
 ## 5. Pending decisions and blockers
 Final light-theme tuning, exact font weights, serif wordmark font, additional semantic colors, breakpoint implementation, motion tuning, component licenses, dependency versions, routes and graphics technology remain subject to audit and approval. Actual biography, portrait, skills, screenshots, academic records, credentials, resume and contact links require owner verification. No visual contrast audit, browser test, dependency audit or performance measurement has been performed by creating this document. No repository changes are authorized or implied.
@@ -104,6 +104,16 @@ Final light-theme tuning, exact font weights, serif wordmark font, additional se
 - **Authorization:** Owner approved Stage 7, isolated fixture dialog verification, registry/changelog updates, and local commit on `feature/ack-professional-v1` (excluding handoff docs).
 - **Implemented:** Cinematic Academic Timeline (`src/sections/Journey/JourneySection.jsx`, `src/data/journey.js`) for SSLC (St Joseph High Primary School, 2022 — draft spelling pending confirmation), PUC (Amrutha Institute of Technology, 2024 — draft spelling pending confirmation), and Engineering — Artificial Intelligence and Machine Learning (Yenepoya Institute of Technology, 2024 – Expected 2028); Interactive Credential Gallery (`src/sections/Credentials/CredentialsSection.jsx`, `src/data/credentials.js`) with 5 category filters, honest empty state, and accessible preview/zoom dialog; added `Journey` and `Credentials` to `FloatingNavbar` and adjusted desktop breakpoint to `1140px`.
 - **Verification:** `npm test` (36/36 pass), `npm run build` (exit 0, 147 modules), Playwright verified isolated fixture `Dialog` preview, zoom (`1×–2×`), `Escape`-to-close, focus restoration, sub-route `#credentials` anchor jump (`credInView: true`), reduced-motion reveal (`3/3`), and 8-width zero-overflow sweep (`320–1920px`).
+
+### [Unreleased] — 2026-12-22 — Stage 8: Resume, Contact & Horizon Footer
+- **Authorization:** Owner approved Stage 8 and supplied `Amruth_CK_Resume_Public.pdf`, copied unmodified to `public/assets/resume/amruth-ck-resume.pdf`.
+- **Implemented:** Enabled `RESUME_CONFIG` (`src/data/links.js`), integrated inline PDF preview (`/resume`), **Open PDF ↗**, and **Download Resume** into `ContactSection` and `ResumePage` (removing unavailable messages), verified no personal phone number in the PDF, and implemented `HorizonFooter` (`src/components/layout/HorizonFooter.jsx`) with metallic `ACK`, horizon lighting, dynamic copyright year, verified GitHub link, and Back-to-top control.
+
+### [Unreleased] — 2026-12-22 — Stage 8 & Stage 9 Closure
+- **Contact & Education Updates:** Added owner-approved `amruthck123@gmail.com`, `https://www.linkedin.com/in/amruthck22/`, and `https://github.com/amruthck177` to `src/data/links.js`, `ContactSection.jsx`, `HorizonFooter.jsx`, and `index.html` `Person` JSON-LD (personal phone omitted). Updated `src/data/journey.js` Engineering qualification to `B.Tech, Artificial Intelligence and Machine Learning` (retaining official university designation as an owner-confirmation item).
+- **Credentials Deferral:** Hid empty `CredentialsSection` (`items.length === 0`) and removed `Credentials` from `NAV_ITEMS` in production while preserving all reusable credential components (`CredentialsSection.jsx`, `src/data/credentials.js`) for future certificate uploads.
+- **Stage 9 QA, SEO & Optimization:** Added `React.lazy` route code splitting (`ProjectsPage`, `ProjectDetailPage`, `ResumePage`, `NotFoundPage`), `RouteMetadata` per-route titles, Open Graph tags, `Person` JSON-LD, `public/robots.txt`, and `public/sitemap.xml` (path-only `<loc>` without invented domains). Completed T01–T22 in `docs/TESTING.md` (`npm test` 39/39 pass, `npm run build` exit 0, `npm audit` 0 vulnerabilities, 8-width 0-overflow sweep, `dist/` clean of fixtures/duplicates/phone).
+- **Stage 10 Release Preparation:** Added `docs/DEPLOYMENT.md` comparing free static hosts (recommending Cloudflare Pages Free over Vercel Hobby due to Vercel's non-commercial restriction on freelancing promotion), SPA routing configs, security headers, and rollback procedures.
 
 ### Future entry template (not an actual change)
 ### [Unreleased or owner-approved release version] — YYYY-MM-DD

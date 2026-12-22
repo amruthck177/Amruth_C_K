@@ -214,4 +214,9 @@ Respect prefers-reduced-motion and provide pause/stop controls for applicable pe
 - **License / Dependencies:** Repository original; zero external dependencies.
 - **Fallback & Verification:** Chronological `<ol>` timeline with `IntersectionObserver` reveal and immediate visibility under `prefers-reduced-motion: reduce`; neutral `Engineering — Artificial Intelligence and Machine Learning` designation pending official B.E./B.Tech title confirmation; `CREDENTIALS` kept empty (`[]`) with honest `EmptyState` until genuine redacted files are supplied; `Dialog` preview, zoom (`1×–2×`), keyboard navigation, focus trap, `Escape`-to-close, and focus restoration verified via isolated test-only fixture excluded from production. `tests/journey-credentials.test.mjs` (3/3 pass).
 
+### C17 / C18 — ContactSection, ResumePage & HorizonFooter (Stage 8)
+- **Origin:** Repository original (`src/sections/Contact/ContactSection.jsx`, `src/pages/ResumePage.jsx`, `src/components/layout/HorizonFooter.jsx`, `src/data/links.js`, `src/styles/contact-footer.css`).
+- **License / Dependencies:** Repository original; zero external dependencies.
+- **Fallback & Verification:** Approved resume PDF (`public/assets/resume/amruth-ck-resume.pdf`, verified phone-free) integrated with `/resume` inline `<object>` viewer, new-tab open, download attribute, and `<EmptyState>` fallback when inline PDF rendering is unsupported. Contact & Horizon Footer render verified `mailto:amruthck123@gmail.com`, LinkedIn (`linkedin.com/in/amruthck22`), GitHub (`github.com/amruthck177`), metallic `ACK`, dynamic copyright year, and reduced-motion-safe Back-to-top. Empty `CredentialsSection` is hidden from production (`return null` when `items.length === 0`) while preserving reusable components. `tests/links-contact.test.mjs` (3/3 pass).
+
 **End of COMPONENT_REGISTRY.md — v1.1**

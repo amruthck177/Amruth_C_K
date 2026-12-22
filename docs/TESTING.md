@@ -109,10 +109,37 @@ Cinematic blue horizon, metallic ACK, readable theme variants, copyright, verifi
 ## 8. Defect handling and release gates
 Proposed severity convention: critical = blocked core flow, security/privacy exposure or severe accessibility barrier; high = major functional regression; medium = limited defect; low = cosmetic. Record reproduction, expected/actual, environment, evidence, severity, owner, fix and retest. No unresolved critical defects at Stage 9; report other issues for owner review. Never claim unavailable checks passed. No public release without explicit approval.
 
-## 9. Evidence templates
-| Test ID | Stage | Environment / commit | Command or steps | Expected | Actual / exit code | Status | Evidence / defect |
-|---|---|---|---|---|---|---|---|
-| Txx | Pending | Pending | Pending | See matrix | Not run | Not run | None |
+## 9. Evidence templates — Completed T01–T23 Matrix (2026-12-22)
+
+**Branch:** `feature/ack-professional-v1` | **Runtime:** Node `v26.1.0`, npm `11.13.0`, Playwright Chromium (`http://127.0.0.1:4173`)
+
+| Test ID | Stage | Status | Actual Evidence / Limitations |
+|---|---|---|---|
+| T01 | 0 / audit | PASS | Clean local audit on `feature/ack-professional-v1`; `package-lock.json` created, `npm ci --ignore-scripts` + baseline `vite build` (exit 0) |
+| T02 | 1 / unit + E2E | PASS | `tests/theme.test.mjs` (8/8 pass); Playwright verified Dark/Light/System persistence, OS change tracking, blocked `localStorage` fallback, and pre-paint `data-theme` at `readyState: "loading"` |
+| T03 | 1 / component | PASS | `tests/contrast.test.mjs` (4/4 pass, WCAG 2.2 AA), `tests/url.test.mjs` (5/5 pass), Playwright verified `Button`, `Link`, `Tabs`, `Tooltip`, `Dialog` focus trap |
+| T04 | 2 / E2E | PASS | `tests/navigation.test.mjs` (5/5 pass); Playwright verified 7 live nav items (`Home`, `About`, `Skills`, `Projects`, `Services`, `Journey`, `Contact`), active pill, `1140px` breakpoint, mobile `Escape` + focus restoration |
+| T05 | 2 / visual | PASS | Metallic `AckLogo` (dark/light variants), `/favicon.svg` (HTTP 200), opaque fallback for glass navbar |
+| T06 | 3 / component + E2E | PASS | `tests/opening.test.mjs` (4/4 pass); Playwright verified ~2.2s F/H/G sequence, `Skip intro` focus + `Enter`/`Escape`, once-per-session `sessionStorage` |
+| T07 | 3 / resilience | PASS | Playwright verified `prefers-reduced-motion: reduce` immediate bypass, blocked `sessionStorage`, `getContext('webgl2') === null`, and `WEBGL_lose_context` recovery to `.hero-orb__fallback` |
+| T08 | 3 / visual | PASS | Split hero left text + right React Bits `Orb` (`c11eb578`), zero CTA/Orb overlap across all 8 widths |
+| T09 | 4 / component | PASS | `tests/about-skills.test.mjs` (3/3 pass); Playwright verified YIT AI/ML bio, text-first layout, `Pause orbit`, keyboard tooltip, filter tabs, mobile static list |
+| T10 | 5 / unit | PASS | `tests/projects.test.mjs` (3/3 pass); 6 verified projects in order, unique slugs, safe URLs |
+| T11 | 5 / component | PASS | Playwright verified Next/Prev, `ArrowRight`, `01–06` dots, touch swipe, `inert` on all 5 inactive cards |
+| T12 | 5 / E2E | PASS | Playwright verified `/projects`, `/projects/:slug`, direct reload (`/projects/slotsync`), sub-route `#section` links, custom 404 (`/projects/aha`), and private repo omission (`Digital Attendance System`) |
+| T13 | 6 / component | PASS | `tests/services.test.mjs` (2/2 pass); Playwright verified 6 service panels, touch non-tilt (`data-tilting="false"`), reduced motion, `#contact` enquiry navigation |
+| T14 | 7 / unit + component | PASS | `tests/journey-credentials.test.mjs` (3/3 pass); empty credentials hidden from production (`credentialsSectionExists: false`) |
+| T15 | 7 / component | PASS | Isolated test-only fixture verified `Dialog` preview, `1.5×`/`2×` zoom, `Tab` focus trap, `Escape`, and focus restoration |
+| T16 | 7 / visual | PASS | Playwright verified chronological SSLC/PUC/B.Tech timeline, reduced-motion reveal (`3/3`), dark/light/mobile views |
+| T17 | 8 / E2E | PASS | `tests/links-contact.test.mjs` (3/3 pass); Playwright verified `Email` (`mailto:amruthck123@gmail.com`), `LinkedIn`, `GitHub`, `/resume` PDF (`200`, `63092` bytes), `Download Resume`, `Open PDF ↗` (`noopener noreferrer`) |
+| T18 | 8 / visual | PASS | Playwright verified Horizon Footer dark/light/mobile, dynamic year `2026`, Back-to-top (`y: 0` in reduced motion) |
+| T19 | 1–9 / resilience | PASS | Blocked storage, WebGL failure, missing optional fields, and 404 verified with 0 console errors |
+| T20 | 9 / regression | PASS | `npm test` (**39/39 pass**), `npm run build` (**exit 0**, 152 modules, lazy route chunks), 8-width sweep (`320–1920px`, 0 overflow) |
+| T21 | 9 / SEO | PASS | Inspected `robots.txt` (`Allow: /`), `sitemap.xml` (9 path-only routes, no invented domain), `Person` JSON-LD, `og:*`, per-route `document.title` |
+| T22 | 9 / security | PASS | `npm audit` (**0 vulnerabilities**), PDF verified phone-free, `dist/` verified free of test fixtures and duplicate resume files |
+| T23 | 10 / smoke | NOT RUN | Pending owner deployment approval (Stage 10 preparation only) |
+
+**Tooling limitations recorded honestly:** `lighthouse` CLI, `axe-core` CLI, Safari, Firefox, and real mobile devices were **not run** (not installed/available in this local Windows sandbox). Automated unit tests (39/39) and Playwright Chromium checks passed with 0 console errors and 0 failed requests.
 
 Stage report: stage/name; completed requirements; files created/modified; dependency changes; exact commands and actual results; desktop/mobile and theme screenshots where available; unresolved issues; security/performance concerns; branch/hash or no commit; next action; approval request.
 

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap.xml">
+  <url>
+    <loc>/</loc>
+  </url>
+  <url>
+    <loc>/projects</loc>
+  </url>
+  <url>
+    <loc>/projects/agentguard-2-0</loc>
+  </url>
+  <url>
+    <loc>/projects/digital-attendance-system</loc>
+  </url>
+  <url>
+    <loc>/projects/slotsync</loc>
+  </url>
+  <url>
+    <loc>/projects/campusredressal</loc>
+  </url>
+  <url>
+    <loc>/projects/linkguard</loc>
+  </url>
+  <url>
+    <loc>/projects/ai-resume-analyzer</loc>
+  </url>
+  <url>
+    <loc>/resume</loc>
+  </url>
+</urlset>
