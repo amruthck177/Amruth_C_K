@@ -204,4 +204,9 @@ Respect prefers-reduced-motion and provide pause/stop controls for applicable pe
 - **License / Dependencies:** `react-router@8.5.5` (`MIT` license; dependencies: `cookie-es`, `@remix-run/route-pattern`; 0 vulnerabilities). Gallery and case studies use native CSS 3D transforms and React state.
 - **Fallback & Verification:** `inert` + `aria-hidden` on non-active stacked cards, keyboard `ArrowLeft`/`ArrowRight`/`Home`/`End`, touch swipe, `prefers-reduced-motion` static transition, text-first previews without fake screenshots, private repository protection on Digital Attendance System, and custom 404 for unknown routes/slugs. `tests/projects.test.mjs` (3/3 pass).
 
+### C13 — 3D Service Panels & Icons (Stage 6)
+- **Origin:** Repository original (`src/sections/Services/ServicesSection.jsx`, `src/components/icons/ServiceIcons.jsx`, `src/data/services.js`, `src/styles/services.css`).
+- **License / Dependencies:** Repository original; all 6 service icons are original inline SVGs (0 external dependencies).
+- **Fallback & Verification:** Restrained desktop pointer-tracked perspective tilt (`±4deg`) with automatic flat fallback on `(hover: none)` touch devices and `prefers-reduced-motion: reduce`. All deliverables, technical project examples, and `#contact` enquiry actions are readable without hovering; zero fabricated pricing, testimonials, or unverified Upwork/Fiverr links. `tests/services.test.mjs` (2/2 pass).
+
 **End of COMPONENT_REGISTRY.md — v1.1**

@@ -57,9 +57,9 @@ Do not replace these with generic templates. Preserve the professional character
 | 2 | Branding and navigation | Completed & committed (`5e89e40`) |
 | 3 | Opening and hero | Completed & committed (`d95b82b`) |
 | 4 | About and skills | Completed & committed (`e5df9f7`) |
-| 5 | Projects and case studies | Completed & verified; ready for local commit |
-| 6 | Freelancing services | Approved after Stage 5 closure |
-| 7 | Journey and credentials | Pending |
+| 5 | Projects and case studies | Completed & committed (`ce455df`) |
+| 6 | Freelancing services | Completed & verified; ready for local commit |
+| 7 | Journey and credentials | Approved after Stage 6 closure |
 | 8 | Resume, contact and footer | Pending |
 | 9 | Testing and optimization | Pending |
 | 10 | Deployment | Pending |
@@ -94,6 +94,11 @@ Final light-theme tuning, exact font weights, serif wordmark font, additional se
 - **Authorization:** Owner approved Stage 5, final verification checks, registry/changelog updates, and local commit on `feature/ack-professional-v1` (excluding handoff docs).
 - **Implemented:** 3D stacked project gallery (`src/sections/Projects/ProjectsSection.jsx`), verified 6-project dataset (`src/data/projects.js`: `AgentGuard 2.0`, `Digital Attendance System`, `SlotSync`, `CampusRedressal`, `LinkGuard`, `AI Resume Analyzer`), `react-router@8.5.5` (`MIT`), `/projects` index with category filters, `/projects/:slug` case studies, custom 404, and cross-route anchor navigation in `FloatingNavbar`.
 - **Verification:** `npm test` (31/31 pass), `npm run build` (exit 0, 140 modules), Playwright verified touch swipe, keyboard focus (`inert` on inactive cards), case study navigation, sub-route `#section` anchor links, direct route refresh, 404 handling, private project omission, and 8-width zero-overflow sweep (`320–1920px`).
+
+### [Unreleased] — 2026-12-22 — Stage 6: Freelancing Services
+- **Authorization:** Owner approved Stage 6, final verification checks, registry/changelog updates, and local commit on `feature/ack-professional-v1` (excluding handoff docs).
+- **Implemented:** Six 3D service panels (`Website Development`, `Landing Page Development`, `Portfolio Website Development`, `Responsive Web Design`, `Website UI Redesign`, `Frontend Bug Fixing`) in `src/sections/Services/ServicesSection.jsx`, `src/data/services.js`, `src/components/icons/ServiceIcons.jsx`, and `src/styles/services.css` with realistic deliverables, technical project case-study examples, and `#contact` enquiry CTAs.
+- **Verification:** `npm test` (33/33 pass), `npm run build` (exit 0, 143 modules), Playwright verified keyboard Tab/focus visibility, touch non-tilt fallback, all 6 enquiry links, reduced-motion static fallback, light/dark themes, and 8-width zero-overflow sweep (`320–1920px`).
 
 ### Future entry template (not an actual change)
 ### [Unreleased or owner-approved release version] — YYYY-MM-DD
