@@ -1,6 +1,6 @@
 # ACK Professional Portfolio — Deployment & Release Preparation (Stage 10)
 
-**Status:** Release preparation only — **not deployed**. Public deployment requires explicit owner approval.  
+**Status:** Cloudflare Pages Free approved as hosting provider; `public/_headers` added. **Not deployed publicly** — awaiting PR review and explicit public deployment approval.  
 **Build Command:** `npm ci --ignore-scripts && npm run build`  
 **Output Directory:** `dist/`  
 **Budget:** ₹0 / Free tier only
