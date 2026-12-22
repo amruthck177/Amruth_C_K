@@ -31,6 +31,33 @@ export function Dialog({ open, onClose, title, children, footer, className = '' 
   }, [open]);
 
   useEffect(() => {
+    if (!open) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+      const focusables = [
+        ...dialogRef.current.querySelectorAll(
+          'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'
+        ),
+      ];
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [open]);
+
+  useEffect(() => {
     if (!open && previousFocusRef.current && typeof previousFocusRef.current.focus === 'function') {
       previousFocusRef.current.focus();
       previousFocusRef.current = null;

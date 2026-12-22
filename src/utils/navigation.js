@@ -1,7 +1,6 @@
 /**
  * Active navigation sections currently implemented in the portfolio.
- * Journey and Credentials are deferred to Stage 7 and intentionally omitted
- * here so no dead anchor links are rendered.
+ * Journey and Credentials are included now that Stage 7 sections exist.
  */
 export const NAV_ITEMS = Object.freeze([
   Object.freeze({ id: 'home', label: 'Home', href: '#home' }),
@@ -9,6 +8,8 @@ export const NAV_ITEMS = Object.freeze([
   Object.freeze({ id: 'skills', label: 'Skills', href: '#skills' }),
   Object.freeze({ id: 'projects', label: 'Projects', href: '#projects' }),
   Object.freeze({ id: 'services', label: 'Services', href: '#services' }),
+  Object.freeze({ id: 'journey', label: 'Journey', href: '#journey' }),
+  Object.freeze({ id: 'credentials', label: 'Credentials', href: '#credentials' }),
   Object.freeze({ id: 'contact', label: 'Contact', href: '#contact' }),
 ]);
 

@@ -15,7 +15,7 @@ function ScrollManager() {
     if (hash) {
       const targetId = hash.slice(1);
       const timer = window.setTimeout(() => {
-        document.getElementById(targetId)?.scrollIntoView();
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'instant' });
       }, 0);
       return () => window.clearTimeout(timer);
     }

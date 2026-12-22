@@ -209,4 +209,9 @@ Respect prefers-reduced-motion and provide pause/stop controls for applicable pe
 - **License / Dependencies:** Repository original; all 6 service icons are original inline SVGs (0 external dependencies).
 - **Fallback & Verification:** Restrained desktop pointer-tracked perspective tilt (`±4deg`) with automatic flat fallback on `(hover: none)` touch devices and `prefers-reduced-motion: reduce`. All deliverables, technical project examples, and `#contact` enquiry actions are readable without hovering; zero fabricated pricing, testimonials, or unverified Upwork/Fiverr links. `tests/services.test.mjs` (2/2 pass).
 
+### C14 / C15 / C16 — JourneyTimeline & CredentialGallery (Stage 7)
+- **Origin:** Repository original (`src/sections/Journey/JourneySection.jsx`, `src/sections/Credentials/CredentialsSection.jsx`, `src/data/journey.js`, `src/data/credentials.js`, `src/styles/journey-credentials.css`).
+- **License / Dependencies:** Repository original; zero external dependencies.
+- **Fallback & Verification:** Chronological `<ol>` timeline with `IntersectionObserver` reveal and immediate visibility under `prefers-reduced-motion: reduce`; neutral `Engineering — Artificial Intelligence and Machine Learning` designation pending official B.E./B.Tech title confirmation; `CREDENTIALS` kept empty (`[]`) with honest `EmptyState` until genuine redacted files are supplied; `Dialog` preview, zoom (`1×–2×`), keyboard navigation, focus trap, `Escape`-to-close, and focus restoration verified via isolated test-only fixture excluded from production. `tests/journey-credentials.test.mjs` (3/3 pass).
+
 **End of COMPONENT_REGISTRY.md — v1.1**

@@ -4,7 +4,7 @@ import { AckLogo } from '../branding/AckLogo.jsx';
 import { ThemeSwitcher } from '../theme/ThemeSwitcher.jsx';
 import { NAV_ITEMS, resolveActiveSection } from '../../utils/navigation.js';
 
-const DESKTOP_BREAKPOINT = 980;
+const DESKTOP_BREAKPOINT = 1140;
 
 function MenuIcon({ open }) {
   if (open) {

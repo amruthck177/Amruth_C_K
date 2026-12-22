@@ -5,7 +5,16 @@ import { NAV_ITEMS, resolveActiveSection } from '../src/utils/navigation.js';
 test('NAV_ITEMS contains unique live section destinations without dead links', () => {
   const ids = NAV_ITEMS.map((item) => item.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.deepEqual(ids, ['home', 'about', 'skills', 'projects', 'services', 'contact']);
+  assert.deepEqual(ids, [
+    'home',
+    'about',
+    'skills',
+    'projects',
+    'services',
+    'journey',
+    'credentials',
+    'contact',
+  ]);
   for (const item of NAV_ITEMS) {
     assert.equal(item.href, `#${item.id}`);
     assert.ok(item.label.length > 0);

@@ -103,7 +103,7 @@
   background-color: rgba(255, 255, 255, 0.92);
 }
 
-@media (min-width: 980px) {
+@media (min-width: 1140px) {
   .floating-nav-wrap[data-scrolled='true'] .floating-nav {
     max-width: min(var(--container-max), 1120px);
   }
@@ -211,7 +211,7 @@
   border-color: var(--focus);
 }
 
-@media (min-width: 980px) {
+@media (min-width: 1140px) {
   .floating-nav__links {
     display: flex;
   }

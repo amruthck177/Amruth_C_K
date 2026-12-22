@@ -58,9 +58,9 @@ Do not replace these with generic templates. Preserve the professional character
 | 3 | Opening and hero | Completed & committed (`d95b82b`) |
 | 4 | About and skills | Completed & committed (`e5df9f7`) |
 | 5 | Projects and case studies | Completed & committed (`ce455df`) |
-| 6 | Freelancing services | Completed & verified; ready for local commit |
-| 7 | Journey and credentials | Approved after Stage 6 closure |
-| 8 | Resume, contact and footer | Pending |
+| 6 | Freelancing services | Completed & committed (`96d7a31`) |
+| 7 | Journey and credentials | Completed & verified; ready for local commit |
+| 8 | Resume, contact and footer | Approved after Stage 7 closure |
 | 9 | Testing and optimization | Pending |
 | 10 | Deployment | Pending |
 
@@ -99,6 +99,11 @@ Final light-theme tuning, exact font weights, serif wordmark font, additional se
 - **Authorization:** Owner approved Stage 6, final verification checks, registry/changelog updates, and local commit on `feature/ack-professional-v1` (excluding handoff docs).
 - **Implemented:** Six 3D service panels (`Website Development`, `Landing Page Development`, `Portfolio Website Development`, `Responsive Web Design`, `Website UI Redesign`, `Frontend Bug Fixing`) in `src/sections/Services/ServicesSection.jsx`, `src/data/services.js`, `src/components/icons/ServiceIcons.jsx`, and `src/styles/services.css` with realistic deliverables, technical project case-study examples, and `#contact` enquiry CTAs.
 - **Verification:** `npm test` (33/33 pass), `npm run build` (exit 0, 143 modules), Playwright verified keyboard Tab/focus visibility, touch non-tilt fallback, all 6 enquiry links, reduced-motion static fallback, light/dark themes, and 8-width zero-overflow sweep (`320–1920px`).
+
+### [Unreleased] — 2026-12-22 — Stage 7: Journey and Credentials
+- **Authorization:** Owner approved Stage 7, isolated fixture dialog verification, registry/changelog updates, and local commit on `feature/ack-professional-v1` (excluding handoff docs).
+- **Implemented:** Cinematic Academic Timeline (`src/sections/Journey/JourneySection.jsx`, `src/data/journey.js`) for SSLC (St Joseph High Primary School, 2022 — draft spelling pending confirmation), PUC (Amrutha Institute of Technology, 2024 — draft spelling pending confirmation), and Engineering — Artificial Intelligence and Machine Learning (Yenepoya Institute of Technology, 2024 – Expected 2028); Interactive Credential Gallery (`src/sections/Credentials/CredentialsSection.jsx`, `src/data/credentials.js`) with 5 category filters, honest empty state, and accessible preview/zoom dialog; added `Journey` and `Credentials` to `FloatingNavbar` and adjusted desktop breakpoint to `1140px`.
+- **Verification:** `npm test` (36/36 pass), `npm run build` (exit 0, 147 modules), Playwright verified isolated fixture `Dialog` preview, zoom (`1×–2×`), `Escape`-to-close, focus restoration, sub-route `#credentials` anchor jump (`credInView: true`), reduced-motion reveal (`3/3`), and 8-width zero-overflow sweep (`320–1920px`).
 
 ### Future entry template (not an actual change)
 ### [Unreleased or owner-approved release version] — YYYY-MM-DD
