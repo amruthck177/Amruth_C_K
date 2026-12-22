@@ -117,10 +117,10 @@ Final light-theme tuning, exact font weights, serif wordmark font, additional se
 
 ### [Unreleased] — 2026-12-22 — PR #1 Independent Audit Remediation
 - **Node.js Compatibility:** Added `.nvmrc` (`24`), `package.json` `engines.node` (`>=22.22.0` per React Router 8.5.5), and updated `docs/DEPLOYMENT.md` to specify `NODE_VERSION=24`.
-- **Third-Party License Compliance:** Added `THIRD_PARTY_LICENSES.md` and `public/THIRD_PARTY_LICENSES.txt` preserving the verbatim React Bits `LICENSE.md` (`DavidHDev/react-bits` commit `c11eb578ae1c50f0cc04116554a4f23d58ccb24f`, `MIT + Commons Clause v1.0`), `@fontsource-variable/*` `OFL-1.1` notices, and `MIT` notices for `react`, `react-dom`, `react-router`, and `vite`.
+- **Third-Party License Compliance:** Added `THIRD_PARTY_LICENSES.md` and `public/THIRD_PARTY_LICENSES.txt` preserving the verbatim React Bits `LICENSE.md` (`DavidHDev/react-bits` commit `c11eb578ae1c50f0cc04116554a4f23d58ccb24f`, `MIT + Commons Clause v1.0`), `@fontsource-variable/*` `OFL-1.1` notices, and `MIT` notices for `react`, `react-dom`, `scheduler`, `react-router`, `@remix-run/route-pattern`, `cookie-es`, and `vite`.
 - **URL Validation Regression:** Hardened `isSafeUrl` in `src/utils/url.js` to catch `URIError` on malformed percent-encoded `mailto:` addresses and reject malformed `https:`/`http:` separators (`https:///`, backslashes); added regression tests in `tests/url.test.mjs`.
 - **SEO Improvements:** Removed static path-only `public/sitemap.xml`, added `src/utils/seo.js` and `vite.config.js` build-time sitemap generation (omitted unless `VITE_SITE_URL` is a valid `https://` origin), updated `RouteMetadata` in `src/app/App.jsx` for per-route `title`, `description`, conditional `canonical`, and `noindex, nofollow` on 404 and invalid `/projects/:slug` routes; added `tests/seo.test.mjs`.
-- **GitHub CI & Documentation:** Added non-deploying `.github/workflows/ci.yml` (`permissions: { contents: read }`, Node `24`, `npm ci --ignore-scripts`, `npm test`, `npm run build`), created `README.md`, and updated `docs/TESTING.md` and `docs/COMPONENT_REGISTRY.md` statuses.
+- **GitHub CI & Documentation:** Added non-deploying `.github/workflows/ci.yml` (`permissions: { contents: read }`, Node `24`, `npm ci --ignore-scripts`, `npm test` 43/43 pass, `npm run build` exit 0), created `README.md`, and updated `docs/TESTING.md` and `docs/COMPONENT_REGISTRY.md` statuses.
 
 ### Future entry template (not an actual change)
 ### [Unreleased or owner-approved release version] — YYYY-MM-DD

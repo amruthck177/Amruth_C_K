@@ -4,7 +4,7 @@ This repository and its production distribution (`dist/`) include third-party so
 
 ---
 
-## 1. React Bits — Orb Component (`src/components/hero/Orb.jsx`)
+## 1. React Bits — Orb Component (`src/components/animations/Orb.jsx`)
 
 - **Upstream Repository:** https://github.com/DavidHDev/react-bits
 - **Audited Commit:** `c11eb578ae1c50f0cc04116554a4f23d58ccb24f`
@@ -19,7 +19,7 @@ Copyright (c) 2026 David Haz
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, and distribute the Software **as part of an application, website, or product**, subject to the following conditions:
+to use, copy, modify, merge, publish, and distribute the Software **as part of an application, website, or product**, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
@@ -42,8 +42,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-
-*(Note: The verbatim upstream `LICENSE.md` uses `distribute the Software` in paragraph 2; the complete notice is also distributed at `/THIRD_PARTY_LICENSES.txt`.)*
 
 ---
 
@@ -143,10 +141,12 @@ SOFTWARE.
 
 ---
 
-## 3. Core Runtime Dependencies — MIT License
+## 3. Runtime & Transitive Dependencies — MIT License
 
-- `react` & `react-dom` (`^19.0.0`): Copyright (c) Meta Platforms, Inc. and affiliates.
+- `react` & `react-dom` (`^19.0.0`, resolved `19.3.1`) and `scheduler` (`0.28.0`): Copyright (c) Meta Platforms, Inc. and affiliates.
 - `react-router` (`8.5.5`): Copyright (c) React Training LLC 2015-2019, Copyright (c) Remix Software Inc. 2020-2021, Copyright (c) Shopify Inc. 2022-2023.
+- `@remix-run/route-pattern` (`0.22.1`): Copyright (c) 2025 Shopify Inc.
+- `cookie-es` (`3.1.1`): Cookie-es copyright (c) Pooya Parsa `<pooya@pi0.io>`; Cookie parsing based on `jshttp/cookie` Copyright (c) 2012-2014 Roman Shtylman, Copyright (c) 2015 Douglas Christopher Wilson; Set-Cookie parsing based on `nfriedly/set-cookie-parser` Copyright (c) 2015 Nathan Friedly.
 - `vite` (`^6.0.0`, build tooling): Copyright (c) 2019-present VoidZero Inc. and Vite contributors.
 
 ```text

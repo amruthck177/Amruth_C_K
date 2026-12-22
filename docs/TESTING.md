@@ -122,12 +122,12 @@ Proposed severity convention: critical = blocked core flow, security/privacy exp
 | T17 | 8 / E2E | PASS | `tests/links-contact.test.mjs` (3/3 pass); Playwright verified `Email` (`mailto:amruthck123@gmail.com`), `LinkedIn`, `GitHub`, `/resume` PDF (`200`, `63092` bytes), `Download Resume`, `Open PDF ↗` (`noopener noreferrer`) |
 | T18 | 8 / visual | PASS | Playwright verified Horizon Footer dark/light/mobile, dynamic year `2026`, Back-to-top (`y: 0` in reduced motion) |
 | T19 | 1–9 / resilience | PASS | Blocked storage, WebGL failure, missing optional fields, and 404 verified with 0 console errors |
-| T20 | 9 / regression | PASS | `npm test` (including `tests/seo.test.mjs` and `tests/url.test.mjs` regressions), `npm run build` (exit 0, lazy route chunks), 8-width sweep (`320–1920px`, 0 overflow) |
+| T20 | 9 / regression | PASS | `npm test` (**43/43 pass**, including `tests/seo.test.mjs` and `tests/url.test.mjs` regressions), `npm run build` (exit 0, 153 modules, lazy route chunks), 8-width sweep (`320–1920px`, 0 overflow) |
 | T21 | 9 / SEO | PASS | Inspected `robots.txt` (`Allow: /`), build-time `sitemap.xml` omitted when `VITE_SITE_URL` unset (generated with validated `https://` origin when configured), `noindex, nofollow` on 404 and invalid project slugs, `Person` JSON-LD, `og:*`, per-route title/description/canonical |
 | T22 | 9 / security | PASS | `npm audit` (**0 vulnerabilities**), PDF verified phone-free, `dist/` verified free of test fixtures and duplicate resume files |
 | T23 | 10 / smoke | NOT RUN | Pending owner deployment approval (Stage 10 preparation only) |
 
-**Tooling limitations recorded honestly:** `lighthouse` CLI, `axe-core` CLI, Safari, Firefox, and real mobile devices were **not run** (not installed/available in this local Windows sandbox). Automated unit tests (39/39) and Playwright Chromium checks passed with 0 console errors and 0 failed requests.
+**Tooling limitations recorded honestly:** `lighthouse` CLI, `axe-core` CLI, Safari, Firefox, and real mobile devices were **not run** (not installed/available in this local Windows sandbox). Automated unit tests (43/43) and Playwright Chromium checks passed with 0 console errors and 0 failed requests.
 
 Stage report: stage/name; completed requirements; files created/modified; dependency changes; exact commands and actual results; desktop/mobile and theme screenshots where available; unresolved issues; security/performance concerns; branch/hash or no commit; next action; approval request.
 
