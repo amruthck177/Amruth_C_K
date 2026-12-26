@@ -9,7 +9,7 @@ export const RESUME_CONFIG = Object.freeze({
   available: true,
   pdfUrl: '/assets/resume/amruth-ck-resume.pdf',
   fileName: 'amruth-ck-resume.pdf',
-  lastUpdated: '2026-12-22',
+  lastUpdated: '2026-12-26',
 });
 
 export const CONTACT_EMAIL = Object.freeze({

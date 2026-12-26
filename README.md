@@ -1,6 +1,6 @@
 # ACK — Amruth C K Professional Portfolio
 
-A statically deployable React + Vite professional portfolio for **Amruth C K** (B.Tech Artificial Intelligence and Machine Learning student at Yenepoya Institute of Technology).
+A statically deployable React + Vite professional portfolio for **Amruth C K** (B.E. Artificial Intelligence and Machine Learning student at Yenepoya Institute of Technology).
 
 ## Features & Architecture
 
