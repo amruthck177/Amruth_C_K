@@ -128,7 +128,7 @@ export function getRouteMeta(pathname, getProjectBySlug, siteUrl = '') {
     return {
       title: 'Resume | ACK — Amruth C K',
       description:
-        'View and download the public resume of Amruth C K — B.Tech Artificial Intelligence and Machine Learning student.',
+        'View and download the public resume of Amruth C K — B.E. Artificial Intelligence and Machine Learning student.',
       robots: 'index, follow',
       canonical: origin ? `${origin}/resume` : null,
     };
